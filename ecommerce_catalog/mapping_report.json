@@ -1,0 +1,238 @@
+{
+  "generated": "2026-12-14",
+  "skipped": [
+    {
+      "file": "Krivety handle pics/Concealed/WhatsApp Image 2026-12-09 at 4.51.40 PM.jpeg",
+      "reason": "Handwritten price sheet (source of prices)"
+    },
+    {
+      "file": "Krivety handle pics/Handle/WhatsApp Image 2026-12-09 at 4.40.02 PM.jpeg",
+      "reason": "Handwritten price sheet (source of prices)"
+    },
+    {
+      "file": "Krivety handle pics/Handle/WhatsApp Image 2026-12-09 at 4.41.03 PM.jpeg",
+      "reason": "Handwritten price sheet (source of prices)"
+    },
+    {
+      "file": "Krivety handle pics/Knob/WhatsApp Image 2026-12-09 at 4.48.27 PM.jpeg",
+      "reason": "Handwritten price sheet (source of prices)"
+    },
+    {
+      "file": "Krivety handle pics/Main Door/WhatsApp Image 2026-12-09 at 4.48.26 PM.jpeg",
+      "reason": "Handwritten price sheet (source of prices)"
+    },
+    {
+      "file": "Krivety handle pics/Main Door/WhatsApp Image 2026-12-09 at 4.48.27 PM.jpeg",
+      "reason": "Handwritten price sheet (source of prices)"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-1002.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-1010.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-1013.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-1020.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4003.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4004.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4007.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4008.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4009.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4010.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4012.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4013.jpeg",
+      "reason": "In 'Not to be added' folder"
+    },
+    {
+      "file": "Krivety handle pics/Not to be added/K-4018.jpeg",
+      "reason": "In 'Not to be added' folder"
+    }
+  ],
+  "duplicates": [
+    {
+      "file": "Catalog/Aura/Silver Square/DOUBLE SOAP DISH3.png",
+      "duplicate_of": "Catalog/Aura/Silver Square/DOUBLE SOAP DISH2.png"
+    },
+    {
+      "file": "Catalog/Aura/Silver Square/SOAP+TUMBLR3.png",
+      "duplicate_of": "Catalog/Aura/Silver Square/SOAP+TUMBLER2.png"
+    },
+    {
+      "file": "Catalog/Kia/SOUBLE SOAP DISH.jpg",
+      "duplicate_of": "Catalog/Kia/1F3A1420AA.jpg"
+    },
+    {
+      "file": "Catalog/Shelfs And Dispenser/light series/3 in 1 15 icha/FF0_4617AA.jpg",
+      "duplicate_of": "Catalog/Shelfs And Dispenser/light series/3 in 1 15 icha/FF0_4617AA (1).jpg"
+    },
+    {
+      "file": "Catalog/Vertex/BLACK/PNG/1F3A1821aa.png",
+      "duplicate_of": "Catalog/Vertex/BLACK/PNG/1F3A1821aa - Copy.png"
+    }
+  ],
+  "extras": [
+    {
+      "file": "Catalog/Elite/SOAP+DISPENSER.png",
+      "product": "Elite Soap Dish with Soap Dispenser (not in price list)"
+    },
+    {
+      "file": "Catalog/Luxe 304/1F3A9346AA..png",
+      "product": "Luxe 304 Soap Dish with Soap Dispenser (not in price list)"
+    },
+    {
+      "file": "Catalog/Luxe 304/soap dish+soap dispenser.jpg",
+      "product": "Luxe 304 Soap Dish with Soap Dispenser (not in price list)"
+    },
+    {
+      "file": "Catalog/Shelfs And Dispenser/kia series/dispenser & brush/FF0_4507AA.jpg",
+      "product": "Kia Soap Dispenser with Tumbler Holder (not in price list)"
+    },
+    {
+      "file": "Catalog/Shelfs And Dispenser/kia series/dispenser & brush/FF0_4511AA.jpg",
+      "product": "Kia Soap Dispenser with Tumbler Holder (not in price list)"
+    },
+    {
+      "file": "Catalog/Shelfs And Dispenser/kia series/dispenser & brush/FF0_4513AA.jpg",
+      "product": "Kia Soap Dispenser with Tumbler Holder (not in price list)"
+    },
+    {
+      "file": "Catalog/Shelfs And Dispenser/kia series/dispenser & brush/FF0_4519AA.jpg",
+      "product": "Kia Soap Dispenser with Tumbler Holder (not in price list)"
+    }
+  ],
+  "banners": [
+    {
+      "file": "Catalog/Luxe 304/1F3A9615bb.jpg",
+      "category_id": "luxe-304-series"
+    }
+  ],
+  "unpriced_images": [],
+  "products_without_images": [
+    {
+      "sku": "LUX-106",
+      "name": "Luxe 304 Toilet Paper Holder",
+      "price": 990
+    },
+    {
+      "sku": "EL-102",
+      "name": "Elite Tumbler Holder",
+      "price": 600
+    }
+  ],
+  "priced_but_no_images": {
+    "Urban 304 Series (UBN-101..110, 5 Pcs Set 4550)": [
+      810,
+      1050,
+      1050,
+      1200,
+      1440,
+      1020,
+      1880,
+      1050,
+      600,
+      1250
+    ],
+    "Essence 304 Series (ESS-101..110, 5 Pcs Set 4000)": [
+      695,
+      900,
+      750,
+      990,
+      1200,
+      900,
+      840,
+      990,
+      540,
+      3300
+    ],
+    "Shelf Classic Series SCK-009..012": "SCK-009 12x5 700/15x5 770/18x5 890; SCK-010 12x5 770/15x5 870/18x5 970; SCK-011 15x5 999; SCK-012 15x5 950",
+    "Shelf Titan STK-015 (quarter-round corner)": "12x12 700 / 9x9 550",
+    "Towerbolt Xylo / Super Marble, Xylo Baby Latch": "PDF page 19 tables",
+    "Khuti (hook rails)": "130-220 per hook",
+    "Water Drainer": "200-360",
+    "SS Chopping Board CH-01/CH-02": "350-630"
+  },
+  "profile_handles_no_images": {
+    "codes": [
+      "K-201",
+      "K-202",
+      "K-203",
+      "K-204"
+    ],
+    "sizes": [
+      "6\"",
+      "8\"",
+      "10\"",
+      "12\"",
+      "14\"",
+      "16\"",
+      "18\"",
+      "20\"",
+      "22\"",
+      "24\"",
+      "30\"",
+      "36\"",
+      "48\""
+    ],
+    "prices": [
+      128,
+      170,
+      212,
+      255,
+      297,
+      340,
+      382,
+      425,
+      466,
+      510,
+      637,
+      818,
+      1091
+    ]
+  },
+  "review_notes": [
+    "Same image used by AUR-107 and FLX-107: Catalog/Aura/BLACK/1F3A9489PBB.png == Catalog/Flux/BLACK/1F3A9489PBB.png",
+    "Same image used by AUR-106 and FLX-106: Catalog/Aura/BLACK/1F3A9553PBB.png == Catalog/Flux/BLACK/1F3A9553PBB.png",
+    "Same image used by AUR-107 and FLX-107: Catalog/Aura/GOLD/1F3A9489PGG.png == Catalog/Flux/GOLD/1F3A9489PGG.png",
+    "Same image used by AUR-106 and FLX-106: Catalog/Aura/GOLD/1F3A9553PGG.png == Catalog/Flux/GOLD/1F3A9553PGG.png",
+    "Same image used by AUR-107 and FLX-107: Catalog/Aura/R.GOLD/1F3A9489PRR.png == Catalog/Flux/R.GOLD/1F3A9489PRR.png",
+    "Same image used by AUR-106 and FLX-106: Catalog/Aura/R.GOLD/1F3A9553PRR.png == Catalog/Flux/R.GOLD/1F3A9553PRR.png",
+    "Same image used by AUR-106 and FLX-106: Catalog/Aura/C.P/1F3A9553PAA.png == Catalog/Flux/SILVER/paper holder.png",
+    "Same image used by AUR-107 and FLX-107: Catalog/Aura/C.P/1F3A9494PAA.png == Catalog/Flux/SILVER/soap dispenser (2).png",
+    "Same image used by AUR-107 and FLX-107: Catalog/Aura/C.P/1F3A9489Paa.png == Catalog/Flux/SILVER/soap dispenser.png",
+    "Same image used by EL-106 and NOV-106: Catalog/Elite/PAPER HOLDER.png == Catalog/Nova/C.P/1F3A9565PAA.png",
+    "Same image used by EL-109 and NOV-109: Catalog/Elite/ROOB HOOK.jpg == Catalog/Nova/C.P/ROOB HOOK.jpg",
+    "Same image used by EL-110 and NOV-110: Catalog/Elite/TOWEL RACK.png == Catalog/Nova/C.P/TOWEL RACK.png",
+    "Same image used by FLX-108 and NOV-108: Catalog/Flux/theme/1F3A0460aa.jpg == Catalog/Nova/theme/1F3A0460aa.jpg",
+    "Same image used by FLX-110 and NOV-110: Catalog/Flux/theme/1F3A0468aa.jpg == Catalog/Nova/theme/1F3A0468aa.jpg"
+  ]
+}

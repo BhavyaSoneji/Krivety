@@ -1,0 +1,22 @@
+# Local raw source material — large catalogues and original image packs
+/Product Details and Data/
+/Data/
+/_local-source/
+
+# Local agent tooling and notes (not site code)
+/.agents/
+/.opencode/
+/Prmopt.txt
+/Missing things.txt
+/install-skills.sh
+/opencode.jsonc
+/skills-lock.json
+/Krivety.code-workspace
+
+# Dependencies, build output and caches
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
