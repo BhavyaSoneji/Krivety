@@ -1,5 +1,8 @@
 import { Link, useParams } from 'react-router';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { BlurFade } from '@/components/ui/BlurFade';
+import SplitText from '@/components/ui/SplitText';
+import { Tooltip } from '@/components/ui/Tooltip';
 import {
   formatPrice,
   getProductBySlug,
@@ -33,23 +36,33 @@ export function Product() {
       </nav>
 
       <div className="mt-10 grid gap-12 md:grid-cols-2">
-        <div className="bg-tile">
-          <img
-            src={imageUrl(product.primary_image ?? primaryImage(product, 'large'))}
-            alt={product.name}
-            className="mx-auto aspect-square w-full object-contain p-10"
-          />
-        </div>
+        <BlurFade inView duration={0.7}>
+          <div className="bg-tile">
+            <img
+              src={imageUrl(product.primary_image ?? primaryImage(product, 'large'))}
+              alt={product.name}
+              className="mx-auto aspect-square w-full object-contain p-10"
+            />
+          </div>
+        </BlurFade>
 
         <div>
           <Eyebrow>{product.sku}</Eyebrow>
-          <h1 className="display mt-4 text-5xl md:text-6xl">{product.name}</h1>
+          <SplitText
+            text={product.name}
+            tag="h1"
+            className="display mt-4 text-5xl md:text-6xl"
+            splitType="words"
+            textAlign="left"
+          />
           <p className="eyebrow-text mt-4">{product.product_type}</p>
 
           {range && (
-            <p className="mt-8 text-lg tabular-nums">
-              {range.min === range.max ? formatPrice(range.min) : `${formatPrice(range.min)} – ${formatPrice(range.max)}`}
-            </p>
+            <Tooltip content="MRP as printed in the source catalogue.">
+              <p className="mt-8 text-lg tabular-nums">
+                {range.min === range.max ? formatPrice(range.min) : `${formatPrice(range.min)} – ${formatPrice(range.max)}`}
+              </p>
+            </Tooltip>
           )}
 
           {product.options?.length > 0 && (
@@ -59,7 +72,9 @@ export function Product() {
                   <p className="eyebrow-text">{option.name}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {option.values.map((value) => (
-                      <span key={value} className="border border-ink/15 px-3 py-1.5 text-xs">{value}</span>
+                      <Tooltip key={value} content={`${option.name}: ${value} — name from the generated catalogue.`}>
+                        <span className="cursor-help border border-ink/15 px-3 py-1.5 text-xs">{value}</span>
+                      </Tooltip>
                     ))}
                   </div>
                 </div>

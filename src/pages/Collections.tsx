@@ -1,12 +1,19 @@
 import { Link } from 'react-router';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import SplitText from '@/components/ui/SplitText';
 import { childCategories, rootCategories } from '@/data/catalog';
 
 export function Collections() {
   return (
     <div className="wrap py-16 md:py-24">
       <Eyebrow>The catalogue</Eyebrow>
-      <h1 className="display mt-5 text-5xl md:text-7xl">Collections.</h1>
+      <SplitText
+        text="Collections."
+        tag="h1"
+        className="display mt-5 text-5xl md:text-7xl"
+        splitType="words"
+        textAlign="left"
+      />
       <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink/60">
         Choose a category, then a series. Names, codes, finishes and MRP prices are taken directly from the generated
         catalogue.

@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import SplitText from '@/components/ui/SplitText';
 import { ProductCard } from '@/components/ui/ProductCard';
 import { getCategory, productsInBranch } from '@/data/catalog';
 
@@ -20,7 +21,13 @@ export function Category() {
   return (
     <div className="wrap py-16 md:py-24">
       <Eyebrow>{category.code_prefix ?? 'Catalogue'}</Eyebrow>
-      <h1 className="display mt-5 text-5xl md:text-7xl">{category.name}</h1>
+      <SplitText
+        text={category.name}
+        tag="h1"
+        className="display mt-5 text-5xl md:text-7xl"
+        splitType="words"
+        textAlign="left"
+      />
       <p className="eyebrow-text mt-4">{products.length} products</p>
 
       {category.set_offer && (

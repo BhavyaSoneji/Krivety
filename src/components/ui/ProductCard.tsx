@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { BlurFade } from '@/components/ui/BlurFade';
 import {
   formatPrice,
   priceRange,
@@ -12,10 +13,11 @@ export function ProductCard({ product, className }: { product: Product; classNam
   const price = range ? formatPrice(range.min) : null;
 
   return (
-    <Link
-      to={`/products/${product.slug}`}
-      className={cn('group flex flex-col', className)}
-    >
+    <BlurFade inView delay={0.04} duration={0.6} className="h-full">
+      <Link
+        to={`/products/${product.slug}`}
+        className={cn('group flex h-full flex-col', className)}
+      >
       <div className="aspect-[4/3] w-full overflow-hidden bg-tile">
         <img
           src={primaryImage(product, 'medium')}
@@ -31,6 +33,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
         </div>
         {price && <span className="mt-5 text-xs tabular-nums">{price}</span>}
       </div>
-    </Link>
+      </Link>
+    </BlurFade>
   );
 }

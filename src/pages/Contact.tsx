@@ -1,10 +1,17 @@
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import SplitText from '@/components/ui/SplitText';
 
 export function Contact() {
   return (
     <div className="wrap py-16 md:py-24">
       <Eyebrow>Enquiries</Eyebrow>
-      <h1 className="display mt-5 text-5xl md:text-7xl">Talk to us.</h1>
+      <SplitText
+        text="Talk to us."
+        tag="h1"
+        className="display mt-5 text-5xl md:text-7xl"
+        splitType="words"
+        textAlign="left"
+      />
       <p className="mt-8 max-w-xl text-sm leading-relaxed text-ink/60">
         For stock, finishes, dealer pricing or the full catalogue. One enquiry path for every audience.
       </p>

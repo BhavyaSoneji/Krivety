@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Reveal } from '@/components/motion/Reveal';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import SplitText from '@/components/ui/SplitText';
 import { catalog, rootCategories } from '@/data/catalog';
 
 export function Home() {
@@ -42,7 +43,14 @@ export function Home() {
 
       <section className="wrap py-16">
         <Eyebrow>The catalogue</Eyebrow>
-        <h2 className="display mt-4 text-4xl md:text-5xl">Explore the catalogue.</h2>
+        <SplitText
+          text="Explore the catalogue."
+          tag="h2"
+          className="display mt-4 text-4xl md:text-5xl"
+          splitType="words"
+          textAlign="left"
+          delay={40}
+        />
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {rootCategories().map((category) => (
             <Link key={category.id} to={`/collections/${category.id}`} className="border-t border-ink/15 pt-4">

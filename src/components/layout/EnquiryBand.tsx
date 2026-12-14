@@ -1,4 +1,5 @@
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import SplitText from '@/components/ui/SplitText';
 import { cn } from '@/lib/cn';
 
 export function EnquiryBand({ className }: { className?: string }) {
@@ -7,7 +8,13 @@ export function EnquiryBand({ className }: { className?: string }) {
       <div className="wrap grid gap-12 md:grid-cols-2">
         <div>
           <Eyebrow className="text-chalk/70">[Enquiries]</Eyebrow>
-          <h2 className="display mt-5 text-5xl md:text-7xl">Talk to us.</h2>
+          <SplitText
+            text="Talk to us."
+            tag="h2"
+            className="display mt-5 text-5xl text-chalk md:text-7xl"
+            splitType="words"
+            textAlign="left"
+          />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-chalk/75">
             For stock, finishes, dealer pricing or the full catalogue.
           </p>
