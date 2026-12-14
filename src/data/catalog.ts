@@ -106,3 +106,24 @@ export function variantLabel(variant: Variant): string {
 }
 
 export const setsByCategory = catalog.categories.filter((category) => category.set_offer);
+
+export function seriesCategories() {
+  return catalog.categories.filter((category) => category.set_offer);
+}
+
+export function finishValues(): string[] {
+  const values = new Set<string>();
+  for (const product of catalog.products) {
+    for (const option of product.options ?? []) {
+      if (option.name === 'finish') {
+        for (const value of option.values ?? []) values.add(value);
+      }
+    }
+  }
+  return Array.from(values);
+}
+
+export function categoryImage(category: Category, rendition: Rendition = 'large'): string {
+  const product = productsInBranch(category.id).find((item) => item.primary_image);
+  return product ? primaryImage(product, rendition) : `${import.meta.env.BASE_URL}logo-mark.png`;
+}
