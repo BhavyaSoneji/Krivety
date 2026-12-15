@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { Reveal } from '@/components/motion/Reveal';
+import { HeroCarousel } from '@/components/sections/HeroCarousel';
 import { ScrollStory } from '@/components/sections/ScrollStory';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
@@ -15,7 +16,6 @@ import {
   seriesCategories,
 } from '@/data/catalog';
 
-const HERO_IMAGE = imageUrl('images/categories/luxe-304-series/banner-01_large.webp');
 const HARDWARE_IMAGE = imageUrl('images/cabinet-handles/k-1001/k-1001-all-01_large.webp');
 
 const swatches: Record<string, string> = {
@@ -41,38 +41,7 @@ export function Home() {
 
   return (
     <>
-      {/* HERO */}
-      <section className="wrap pb-20 pt-10 md:pb-28 md:pt-14">
-        <div className="grid items-end gap-10 lg:grid-cols-[7fr_4.6fr] lg:gap-16">
-          <Reveal>
-            <img
-              src={HERO_IMAGE}
-              alt="Luxe 304 bath accessories arranged on a dark stone surface"
-              className="h-[clamp(360px,62vh,680px)] w-full object-cover"
-            />
-            <div className="mt-3 flex justify-between gap-4 text-[9.5px] font-semibold tracking-[0.2em] uppercase text-ink/60">
-              <span>Luxe 304 · bath accessories</span>
-              <span>01 / 03</span>
-            </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <Eyebrow>304 stainless steel · Rajkot</Eyebrow>
-            <h1 className="display mt-5 text-6xl leading-[0.9] md:text-8xl">
-              Everyday, <em className="text-blue">elevated.</em>
-            </h1>
-            <p className="mt-7 max-w-md text-sm leading-relaxed text-ink/60">
-              Bath accessories, shelves, door hardware and more. Browse by category, series and finish, with MRP prices
-              shown openly.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <Button to="/collections">Explore the catalogue</Button>
-              <Link to="/contact" className="border-b border-ink/15 pb-1 text-[11px] font-semibold tracking-[0.16em] uppercase">
-                Talk to us
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <HeroCarousel />
 
       {/* STATEMENT */}
       <section className="border-t border-ink/10 py-20 md:py-28">

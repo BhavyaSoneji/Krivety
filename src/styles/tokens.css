@@ -79,6 +79,11 @@ a {
   }
 }
 
+/* Full-screen hero sits under the transparent header */
+.hero-carousel {
+  margin-top: calc(-1 * var(--head-h));
+}
+
 /* Sticky category stack */
 .stack-section {
   padding-block: clamp(20px, 4vw, 60px) clamp(50px, 9vw, 120px);
