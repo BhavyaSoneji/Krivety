@@ -18,9 +18,9 @@ const priceRangeSchema = z
 const renditionSchema = z
   .object({
     path: z.string(),
-    width: z.number(),
-    height: z.number(),
-    bytes: z.number(),
+    width: z.number().optional(),
+    height: z.number().optional(),
+    bytes: z.number().optional(),
   })
   .passthrough();
 
@@ -29,7 +29,7 @@ const imageSchema = z
     url: z.string(),
     role: z.string(),
     alt: z.string(),
-    renditions: z.record(z.string(), renditionSchema),
+    renditions: z.record(z.string(), renditionSchema).optional(),
     source_file: z.string().nullable().optional(),
   })
   .passthrough();

@@ -4,7 +4,7 @@
 
 Product catalogue and company website for KRIVETY, a bath accessories and home hardware brand based in Rajkot, India.
 
-> **Status:** design stage. There is no production app yet. The Home page design mockup lives on the `mockup` branch.
+> **Status:** redesigned catalogue site implemented on `Development`. Catalogue and company website only — no cart, checkout, accounts or payments.
 
 ---
 
@@ -17,6 +17,7 @@ Product catalogue and company website for KRIVETY, a bath accessories and home h
 | Company | Shree Hari Enterprise |
 | Location | Rajkot 360022, Gujarat, India |
 | Phone | +91 80001 45004 |
+| Website | [krivetyhardware.com](https://www.krivetyhardware.com) |
 | Site type | Catalogue and company website |
 | Audiences | End customers, wholesalers, retailers |
 | Transactions | None — no cart, checkout, accounts or payments |
@@ -25,87 +26,72 @@ Product catalogue and company website for KRIVETY, a bath accessories and home h
 
 ## What the site does
 
-Visitors can:
+- **Home** — full-screen hero carousel (pause/play, dots, arrows, keyboard, reduced-motion static slide), company statement, collection tiles, boxed-set index, browsing story, selected products, door-hardware band and finish palette.
+- **Catalogue** (`/collections`) — sticky collection stack, series directory and a searchable, filterable, sortable explorer of the full catalogue, with URL-backed filters.
+- **Collection / series pages** (`/collections/:categoryId`) — root collections show series lists, metadata, banner and explorer; leaf series show the boxed-set offer, finishes/sizes, product grid and sibling links.
+- **Product pages** (`/products/:slug`) — variant-aware gallery, option buttons, full SKU/options/MRP table, boxed-set strip, related pieces and a SKU-carrying enquiry link.
+- **Contact** (`/contact`) — one enquiry path for every audience, prefilled from `?product=` (base or variant SKU) or `?set=`, with the real contact details only.
+- **About** and a 404 page.
 
-- browse products by category and series
-- view product details, finishes and prices
-- contact KRIVETY by phone or through the website
+Prices are shown openly as MRP in INR. The site does not invent prices, specs, certifications, SKUs, claims or contact details, and does not use “price on request” for catalogued products.
 
-Prices are shown openly. The site does not use “price on request” for products that have a price.
+## Catalogue data
 
-## Product range
+`ecommerce_catalog/products.json` and `ecommerce_catalog/images/` are the single source of truth (generated 2026-12-14). The site does not rename products, remap categories or restore older taxonomies.
 
-Roughly **180–190 models** and **~250 SKUs** across six categories:
-
-| Category | What it includes |
+| | |
 |---|---|
-| Bath Sets | One five-piece set for each of the 12 bath series |
-| Bath Accessories | Soap dishes, dispensers, tumbler holders, towel bars, robe hooks, napkin rings and more |
-| Shelves | Plate, Light, Classic and Titan shelves, in multiple sizes |
-| Floor Drains | 11 designs, 5×5 and 6×6 |
-| Door & Cabinet Hardware | 56 cabinet and door handles — names, SKUs and prices pending |
-| Kitchen | Stainless steel chopping boards |
+| Root collections | 3 — Bathroom Accessories, Bathroom Shelves, Door Hardware |
+| Series & ranges | 19 |
+| Products | 169 |
+| Variants | 606 |
+| Finishes | 12 |
+| Boxed set offers | 10 |
 
-**12 bath series:** Urban, Luxe, Essence, Nova, Elite, Matrix, Flux, Imperia, Aura, Lyra, Nexo, Vertex.
+**Known data gaps** (awaiting source data): some catalogue products (Urban, Essence, Classic shelves, towerbolts, floor drains, chopping boards) are not yet in the generated JSON; products `LUX-106` and `EL-102` have no images.
 
-**5 finishes:** SS, Antique, Z Black, PVD Gold, PVD RG.
+## Design direction — “The Quiet Catalogue”
 
-**Material:** 304 stainless steel for the bath line.
+- Editorial specimen catalogue: real catalogue photography, hairline rules, code labels and generous grounds.
+- Chalk `#F4F1EA` / porcelain `#FBFAF7` grounds, ink `#0B1A26` dark sections, brand blue `#004D90` functional accent, sky `#009EE3` micro-accent.
+- Instrument Serif for display, Manrope for UI, IBM Plex Mono for codes and SKUs.
+- **Motion ownership:** GSAP (`ScrollTrigger`, `SplitText`) for text splitting and scroll timelines; Motion (`motion/react`) for reveals, carousel and interaction; Lenis as the sole smooth scroller, synced to ScrollTrigger. All animation respects `prefers-reduced-motion`.
+- Free/open-source animation sources are recorded in [`ATTRIBUTION.md`](./ATTRIBUTION.md).
 
-Series are collections and filters, not top-level categories. The 12 “5 Pcs SET” entries are bundles, not separate individual products.
+## Stack
 
-## Design direction
+- Vite 8 + React 19 + TypeScript
+- React Router 7
+- Tailwind CSS v4
+- GSAP 3 + `@gsap/react`
+- Motion (`motion/react`)
+- Lenis
+- Zod (validates the generated catalogue at load)
 
-The visual direction is under review, based on the Home mockup:
+A small Vite plugin (`slimCatalog` in `vite.config.ts`) resolves `ecommerce_catalog/products.json` to a virtual module and trims duplicate image metadata for the browser bundle while preserving every product, category, price, option and image path.
 
-- Chalk/cream base, ink graphite text, stone hairlines
-- Brand blue `#004D90`; sky `#009EE3` as a micro-accent
-- Instrument Serif for headlines, Manrope for UI
-- “The Line” as the signature detail — hairlines that draw, product plinths and divider rules
+## Running locally
 
-## Current status
-
-| Stage | State |
-|---|---|
-| Product data and taxonomy | Explored; six-category split approved |
-| Home page design mockup | Built; awaiting approval |
-| Production app | Not started |
-| Product data | Partial; hardware details and some contact details pending |
-| SEO | Planned; not implemented |
-
-The mockup is a static design artifact:
-
-```text
-mockups/
-├─ index.html          # open this in a browser
-├─ assets/             # logo, hero, hardware and product crops
-└─ previews/           # 1440 / 768 / 360 full-page screenshots
+```bash
+npm install
+npm run dev        # local dev server
+npm run typecheck  # tsc --noEmit
+npm run build      # typecheck + production build
+npm run preview    # preview production build
 ```
 
-No build step is needed. Open `mockups/index.html` in any browser, or view the preview images.
+## Routes
 
-## Planned stack
-
-Not installed yet. Intended for the production build:
-
-- Vite + React 19 + TypeScript
-- React Router 7 with pre-rendered routes
-- Tailwind CSS v4 + Radix UI
-- GSAP 3.13 (ScrollTrigger, Flip, CustomEase) for scroll and timelines
-- Motion (`motion/react`) for hover, layout and presence
-- Lenis as the only smooth scroller
-- JSON + Zod product data; MiniSearch/cmdk for search
-- Vitest, Playwright and Lighthouse CI
-
-**Motion ownership:** GSAP for scroll, Motion for interaction, Lenis for smooth scroll.
-
-## Repository notes
-
-- `main` — project README and future production code
-- `mockup` — static Home page design mockup
-- Large source catalogues and image packs stay local and are excluded via `.gitignore`
-- The catalogue and image pack are the source of truth for product data
-- No product claims, specs, certifications, prices or contact details should be invented
+| Route | Page |
+|---|---|
+| `/` | Home |
+| `/collections` | Catalogue (collections, series directory, full explorer) |
+| `/collections/:categoryId` | Root collection or leaf series |
+| `/collections/series/:categoryId` | Redirect to `/collections/:categoryId` |
+| `/products/:slug` | Product detail |
+| `/about` | About |
+| `/contact` | Contact / enquiry (supports `?product=` and `?set=`) |
+| `*` | Not found |
 
 ## Contact
 
@@ -114,9 +100,16 @@ Rajkot 360022, Gujarat, India
 +91 80001 45004  
 [krivetyhardware.com](https://www.krivetyhardware.com)
 
-Email and WhatsApp are still to be confirmed.
+Still to be supplied: email address, WhatsApp number, map link and full street address. They are intentionally not invented on the site.
+
+## Repository notes
+
+- `Development` — active redesign implementation
+- `main` — baseline
+- `mockup` — historical static Home mockup
+- Product data and image packs live in `ecommerce_catalog/` and are tracked with the site
+- Do not edit generated catalogue values by hand; regenerate from the source catalogue when data changes
 
 ---
 
-Repository: [github.com/JammyBera/Krivety](https://github.com/JammyBera/Krivety)  
-Mockup branch: [github.com/JammyBera/Krivety/tree/mockup](https://github.com/JammyBera/Krivety/tree/mockup)
+Repository: [github.com/JammyBera/Krivety](https://github.com/JammyBera/Krivety)

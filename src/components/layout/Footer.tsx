@@ -2,37 +2,53 @@ import { Link } from 'react-router';
 import { childCategories, rootCategories } from '@/data/catalog';
 
 export function Footer() {
+  const companyLinks = [
+    { label: 'Catalogue', to: '/collections' },
+    { label: 'About', to: '/about' },
+    { label: 'Contact', to: '/contact' },
+  ];
+
   return (
-    <footer className="border-t border-ink/10 pt-14">
+    <footer className="border-t border-ink/10 pt-14 md:pt-20">
       <div className="wrap">
-        <div className="grid gap-12 pb-14 md:grid-cols-4">
+        <div className="grid gap-12 pb-14 md:grid-cols-[1.15fr_0.7fr_1.3fr_0.95fr] md:gap-10">
           <div>
-            <img src="/logo-lockup.png" alt="KRIVETY — FOR LUXURY HOME" className="h-36 w-auto" />
-            <p className="mt-4 max-w-xs text-xs leading-relaxed text-ink/60">
-              Bath accessories, shelves and hardware, catalogued in Rajkot, Gujarat.
+            <img src="/logo-lockup.png" alt="KRIVETY — FOR LUXURY HOME" className="h-32 w-auto md:h-36" />
+            <p className="mt-5 max-w-xs text-xs leading-relaxed text-ink/60">
+              Bath accessories, shelves and door hardware. Based in Rajkot, Gujarat, with MRP prices shown openly.
             </p>
           </div>
 
           <div>
-            <h3 className="text-[9px] font-semibold tracking-[0.2em] uppercase text-ink/60">Explore</h3>
-            <ul className="mt-4 space-y-1 text-sm text-ink/70">
-              <li><Link to="/collections">Products</Link></li>
-              <li><Link to="/collections">Collections</Link></li>
-              <li><Link to="/about">About</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
+            <h3 className="text-[9px] font-semibold tracking-[0.2em] text-ink/50 uppercase">Site</h3>
+            <ul className="mt-4 space-y-2 text-sm text-ink/75">
+              {companyLinks.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.to} className="transition-colors hover:text-blue">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h3 className="text-[9px] font-semibold tracking-[0.2em] uppercase text-ink/60">Categories</h3>
-            <ul className="mt-4 space-y-1 text-sm text-ink/70">
+            <h3 className="text-[9px] font-semibold tracking-[0.2em] text-ink/50 uppercase">Catalogue</h3>
+            <ul className="mt-4 space-y-4 text-sm text-ink/75">
               {rootCategories().map((category) => (
                 <li key={category.id}>
-                  <Link to={`/collections/${category.id}`}>{category.name}</Link>
-                  <ul className="ml-3 mt-1 space-y-1 text-xs text-ink/50">
+                  <Link
+                    to={`/collections/${category.id}`}
+                    className="font-medium text-ink transition-colors hover:text-blue"
+                  >
+                    {category.name}
+                  </Link>
+                  <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-ink/55">
                     {childCategories(category.id).map((child) => (
                       <li key={child.id}>
-                        <Link to={`/collections/${child.id}`}>{child.name}</Link>
+                        <Link to={`/collections/${child.id}`} className="transition-colors hover:text-blue">
+                          {child.name}
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -42,25 +58,32 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[9px] font-semibold tracking-[0.2em] uppercase text-ink/60">Contact</h3>
-            <address className="mt-4 text-sm not-italic leading-relaxed text-ink/60">
+            <h3 className="text-[9px] font-semibold tracking-[0.2em] text-ink/50 uppercase">Contact</h3>
+            <address className="mt-4 text-sm leading-relaxed text-ink/65 not-italic">
               Shree Hari Enterprise
+              <br />
               Rajkot 360022
+              <br />
               Gujarat, India
             </address>
-            <a href="tel:+918000145004" className="mt-3 block text-sm text-ink/70">+91 80001 45004</a>
-            <a href="https://www.krivetyhardware.com" className="mt-1 block text-sm text-ink/70">
+            <a
+              href="tel:+918000145004"
+              className="mt-4 block text-sm font-medium text-ink transition-colors hover:text-blue"
+            >
+              +91 80001 45004
+            </a>
+            <a
+              href="https://www.krivetyhardware.com"
+              className="mt-1 block text-sm text-ink/65 transition-colors hover:text-blue"
+            >
               krivetyhardware.com
             </a>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 py-6 text-[11px] text-ink/60">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink/10 py-6 text-[11px] text-ink/55">
           <span>© 2026 Shree Hari Enterprise · Rajkot, Gujarat</span>
-          <span>FOR LUXURY HOME</span>
-          <span className="rounded-full border border-ink/15 px-3 py-1 font-semibold tracking-[0.14em] uppercase">
-            Development build
-          </span>
+          <span className="font-semibold tracking-[0.22em] text-ink/65 uppercase">For Luxury Home</span>
         </div>
       </div>
     </footer>

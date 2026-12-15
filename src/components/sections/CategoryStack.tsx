@@ -1,7 +1,14 @@
 import { useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react';
-import { categoryImage, childCategories, imageUrl, rootCategories } from '@/data/catalog';
+import { IconArrowUpRight } from '@/components/ui/Icons';
+import {
+  categoryBanner,
+  childCategories,
+  productsInBranch,
+  rootCategories,
+  type Category,
+} from '@/data/catalog';
 
 function StackCard({
   category,
@@ -9,7 +16,7 @@ function StackCard({
   total,
   progress,
 }: {
-  category: ReturnType<typeof rootCategories>[number];
+  category: Category;
   index: number;
   total: number;
   progress: MotionValue<number>;
@@ -18,10 +25,7 @@ function StackCard({
   const start = index / total;
   const scale = useTransform(progress, [start, 1], [1, 1 - (total - index - 1) * 0.035]);
   const children = childCategories(category.id);
-  const image =
-    category.id === 'bathroom-accessories'
-      ? imageUrl('images/categories/luxe-304-series/banner-01_large.webp')
-      : categoryImage(category, 'large');
+  const count = productsInBranch(category.id).length;
 
   return (
     <motion.article
@@ -34,25 +38,33 @@ function StackCard({
         } as CSSProperties
       }
     >
-      <img src={image} alt={category.name} className="stack-card__img" loading="lazy" />
-      <span className="stack-card__scrim" aria-hidden="true" />
-      <div className="stack-card__top">
-        <span>{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
-        <span>{category.product_count ?? 0} products</span>
-      </div>
-      <div className="stack-card__bottom">
-        <div>
-          <h2 className="font-display text-4xl leading-none md:text-6xl">{category.name}</h2>
-          <p className="mt-3 text-sm text-chalk/75">
-            {children.length} {children.length === 1 ? 'series' : 'series'}
-          </p>
+      <Link
+        to={`/collections/${category.id}`}
+        className="absolute inset-0 z-10 flex flex-col justify-between p-0 focus-visible:outline-offset-[-4px]"
+        aria-label={`Browse ${category.name} — ${count} products`}
+      >
+        <img src={categoryBanner(category)} alt="" className="stack-card__img" loading="lazy" />
+        <span className="stack-card__scrim" aria-hidden="true" />
+
+        <div className="stack-card__top pointer-events-none">
+          <span>
+            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
+          <span>{count} products</span>
         </div>
-        <Link to={`/collections/${category.id}`} className="stack-card__arrow" aria-label={`Browse ${category.name}`}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-            <path d="M7 17 17 7M9 7h8v8" />
-          </svg>
-        </Link>
-      </div>
+
+        <div className="stack-card__bottom pointer-events-none">
+          <div>
+            <h2 className="display text-4xl leading-none md:text-6xl">{category.name}</h2>
+            <p className="mt-3 text-[11px] font-medium tracking-[0.16em] text-chalk/70 uppercase">
+              {children.length} {children.length === 1 ? 'range' : 'ranges'}
+            </p>
+          </div>
+          <span className="stack-card__arrow" aria-hidden="true">
+            <IconArrowUpRight size={20} />
+          </span>
+        </div>
+      </Link>
     </motion.article>
   );
 }
