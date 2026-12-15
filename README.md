@@ -26,10 +26,10 @@ Product catalogue and company website for KRIVETY, a bath accessories and home h
 
 ## What the site does
 
-- **Home** — full-screen hero carousel (pause/play, dots, arrows, keyboard, reduced-motion static slide), company statement, collection tiles, boxed-set index, browsing story, selected products, door-hardware band and finish palette.
-- **Catalogue** (`/collections`) — sticky collection stack, series directory and a searchable, filterable, sortable explorer of the full catalogue, with URL-backed filters.
-- **Collection / series pages** (`/collections/:categoryId`) — root collections show series lists, metadata, banner and explorer; leaf series show the boxed-set offer, finishes/sizes, product grid and sibling links.
-- **Product pages** (`/products/:slug`) — variant-aware gallery, option buttons, full SKU/options/MRP table, boxed-set strip, related pieces and a SKU-carrying enquiry link.
+- **Home** — full-screen hero carousel (pause/play, dots, arrows, keyboard, reduced-motion static slide), company statement and key figures, image-led collection tiles, boxed-set index and selected pieces from Luxe 304.
+- **Catalogue** (`/collections`) — sticky collection stack, image-led series directory and a searchable, filterable, sortable explorer of the full catalogue, with URL-backed filters.
+- **Collection / series pages** (`/collections/:categoryId`) — image-led collection hero; root collections show a series grid, metadata and explorer; leaf series show the boxed-set offer, finishes/sizes, product grid with finish previews and sibling links.
+- **Product pages** (`/products/:slug`) — variant-aware gallery, finish chips with preview images, option buttons, full SKU/options/MRP table, boxed-set strip, related pieces and a SKU-carrying enquiry link.
 - **Contact** (`/contact`) — one enquiry path for every audience, prefilled from `?product=` (base or variant SKU) or `?set=`, with the real contact details only.
 - **About** and a 404 page.
 
@@ -48,7 +48,9 @@ Prices are shown openly as MRP in INR. The site does not invent prices, specs, c
 | Finishes | 12 |
 | Boxed set offers | 10 |
 
-**Known data gaps** (awaiting source data): some catalogue products (Urban, Essence, Classic shelves, towerbolts, floor drains, chopping boards) are not yet in the generated JSON; products `LUX-106` and `EL-102` have no images.
+**Imagery and finishes:** every series card uses real catalogue photography, and product cards and product pages let shoppers preview a finish by swapping in that finish's own product image. Twelve products (`K-1008`, `K-4001`, `K-4005`, `K-5001`–`K-5009`) currently have one shared group photograph across their finishes; the site never invents colour variants, so those swatches use a neutral marker and an explicit “Finish photo unavailable” notice while keeping the shared product image, finish name, MRP and SKU selection intact.
+
+**Known data gaps** (awaiting source data): some catalogue products (Urban, Essence, Classic shelves, towerbolts, floor drains, chopping boards) are not yet in the generated JSON.
 
 ## Design direction — “The Quiet Catalogue”
 

@@ -136,7 +136,33 @@
 
   .specimen-frame {
     border: 1px solid var(--hairline);
+    border-radius: 1.5rem;
     background: var(--color-porcelain);
+  }
+
+  .finish-missing {
+    background:
+      linear-gradient(
+        135deg,
+        transparent 43%,
+        rgba(11, 26, 38, 0.32) 43%,
+        rgba(11, 26, 38, 0.32) 57%,
+        transparent 57%
+      ),
+      var(--color-porcelain);
+  }
+
+  .media-fade {
+    animation: media-in 0.4s var(--ease-out) both;
+  }
+
+  @keyframes media-in {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   /* Full-screen hero sits under the transparent header */
@@ -193,6 +219,7 @@
     position: relative;
     display: block;
     overflow: hidden;
+    border-radius: 1.75rem;
     background: var(--color-ink);
     color: var(--color-chalk);
     height: clamp(420px, 62vh, 600px);

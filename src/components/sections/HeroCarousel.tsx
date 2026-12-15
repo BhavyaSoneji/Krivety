@@ -34,7 +34,7 @@ const slides = [
     id: 'luxe',
     eyebrow: 'Luxe 304 Series',
     title: 'Everyday, elevated.',
-    description: `Nine bath accessories in Chrome, catalogued with a five-piece set offer and open MRP prices.`,
+    description: 'Nine bath accessories in Chrome, with a five-piece set offer.',
     meta: [
       `${luxeCount} products`,
       luxe?.set_offer ? `Set MRP ${formatPrice(luxe.set_offer.price)}` : '',
@@ -49,7 +49,7 @@ const slides = [
     id: 'nova',
     eyebrow: 'Nova Series',
     title: 'Considered, piece by piece.',
-    description: `${countWord(novaCount)} pieces in ${novaFinishes} finishes, with a five-piece set offer and MRP prices shown openly.`,
+    description: `${countWord(novaCount)} pieces in ${novaFinishes} finishes, with a five-piece set offer.`,
     meta: [
       `${novaCount} products`,
       `${novaFinishes} finishes`,
@@ -65,8 +65,7 @@ const slides = [
     id: 'hardware',
     eyebrow: 'Door Hardware',
     title: 'The second line.',
-    description:
-      'Cabinet handles, concealed handles, main door handles and knobs — every piece with its code and MRP.',
+    description: 'Cabinet handles, concealed handles, main door handles and knobs.',
     meta: [`${hardwareCount} products`, '4 ranges'],
     cta: 'Browse Door Hardware',
     to: '/collections/door-hardware',

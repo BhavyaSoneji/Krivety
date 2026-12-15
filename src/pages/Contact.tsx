@@ -33,7 +33,7 @@ export function Contact() {
 
   return (
     <div className="wrap pt-14 pb-20 md:pt-20 md:pb-28">
-      <div className="grid gap-12 lg:grid-cols-[1fr_0.8fr] lg:gap-20">
+      <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:gap-16">
         <div>
           <Eyebrow>Enquiries</Eyebrow>
           <SplitText
@@ -43,14 +43,13 @@ export function Contact() {
             splitType="words"
             textAlign="left"
           />
-          <p className="mt-7 max-w-lg text-sm leading-relaxed text-ink/65">
-            For stock, finishes, dealer pricing or the full catalogue. One enquiry path for retailers, wholesalers and
-            homeowners.
+          <p className="mt-6 max-w-lg text-sm leading-relaxed text-ink/65">
+            For stock, finishes, dealer pricing or the full catalogue.
           </p>
 
           {reference && (
-            <Reveal className="mt-9">
-              <div className="border border-blue/30 bg-porcelain p-5 md:p-6">
+            <Reveal className="mt-8">
+              <div className="rounded-3xl border border-blue/20 bg-porcelain p-5 md:p-6">
                 <p className="eyebrow-text text-blue">{reference.label}</p>
                 <p className="mt-2 font-display text-2xl leading-tight md:text-3xl">{reference.detail}</p>
                 <p className="mt-3 text-xs leading-relaxed text-ink/60">
@@ -75,17 +74,14 @@ export function Contact() {
             </Reveal>
           )}
 
-          <div className="mt-12 border-t border-ink/10 pt-7">
+          <div className="mt-10 border-t border-ink/10 pt-7">
             <h2 className="eyebrow-text">Helpful when you call</h2>
-            <ul className="mt-5 grid gap-4 text-sm text-ink/65 sm:grid-cols-2">
-              {[
-                'Product code or SKU',
-                'Required finish or size',
-                'Quantity needed',
-                'Your city',
-              ].map((item, index) => (
-                <li key={item} className="flex gap-3">
-                  <span className="code text-[10px] text-ink/40">{String(index + 1).padStart(2, '0')}</span>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {['Product code or SKU', 'Required finish or size', 'Quantity needed', 'Your city'].map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center rounded-full border border-ink/12 bg-porcelain px-4 py-2 text-xs text-ink/65"
+                >
                   {item}
                 </li>
               ))}
@@ -94,7 +90,7 @@ export function Contact() {
         </div>
 
         <Reveal delay={0.08}>
-          <div data-surface="dark" className="bg-ink p-7 text-chalk md:p-10">
+          <div data-surface="dark" className="rounded-3xl bg-ink p-7 text-chalk md:p-10">
             <p className="eyebrow-text text-chalk/55">Reach us</p>
             <a
               href="tel:+918000145004"

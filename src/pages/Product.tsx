@@ -2,16 +2,19 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
+import { FinishSwatch } from '@/components/ui/FinishSwatch';
 import { IconArrowUpRight } from '@/components/ui/Icons';
 import { ProductCard } from '@/components/ui/ProductCard';
 import SplitText from '@/components/ui/SplitText';
 import {
   catalogImages,
+  defaultFinishOption,
   formatPrice,
   getCategory,
   getProductBySlug,
   priceRange,
   primaryImage,
+  productFinishOptions,
   productsInBranch,
   productsInCategory,
   renditionUrl,
@@ -20,6 +23,7 @@ import {
   type Product as ProductType,
   type Variant,
 } from '@/data/catalog';
+import { cn } from '@/lib/cn';
 
 type GalleryImage = { url: string; thumb: string; alt: string; role: string };
 
@@ -33,7 +37,15 @@ function mergeGallery(list: GalleryImage[]) {
 }
 
 function ProductDetail({ product }: { product: ProductType }) {
-  const [selection, setSelection] = useState<Record<string, string>>({});
+  const finishOptions = useMemo(() => productFinishOptions(product), [product]);
+  const defaultFinish = useMemo(() => defaultFinishOption(product), [product]);
+
+  const [selection, setSelection] = useState<Record<string, string>>(() => {
+    const initial = defaultFinishOption(product);
+    if (!initial) return {};
+    const initialSelection: Record<string, string> = { finish: initial.finish };
+    return initialSelection;
+  });
   const [pinnedSku, setPinnedSku] = useState<string | null>(null);
   const [mainImage, setMainImage] = useState<string | null>(null);
 
@@ -49,6 +61,12 @@ function ProductDetail({ product }: { product: ProductType }) {
   const selectedVariant =
     pinnedVariant ?? (Object.keys(selection).length > 0 && matching.length === 1 ? matching[0] : undefined);
 
+  const activeFinishOption =
+    finishOptions.find((option) => option.finish === (selection.finish ?? defaultFinish?.finish)) ??
+    defaultFinish ??
+    finishOptions[0];
+  const activeFinishFallback = Boolean(activeFinishOption && !activeFinishOption.imageAvailable);
+
   const baseGallery = useMemo<GalleryImage[]>(() => catalogImages(product), [product]);
   const variantGallery = useMemo<GalleryImage[]>(() => {
     if (!selectedVariant) return [];
@@ -59,12 +77,29 @@ function ProductDetail({ product }: { product: ProductType }) {
       role: image.role,
     }));
   }, [product.name, selectedVariant]);
-  const gallery = useMemo(() => mergeGallery([...variantGallery, ...baseGallery]), [variantGallery, baseGallery]);
+  const finishGallery = useMemo<GalleryImage[]>(() => {
+    if (!activeFinishOption?.imageAvailable) return [];
+    return [
+      {
+        url: activeFinishOption.image,
+        thumb: activeFinishOption.thumb,
+        alt: activeFinishOption.alt,
+        role: activeFinishOption.role,
+      },
+    ];
+  }, [activeFinishOption]);
+  const gallery = useMemo(
+    () => mergeGallery([...finishGallery, ...variantGallery, ...baseGallery]),
+    [finishGallery, variantGallery, baseGallery],
+  );
 
-  const fallbackMain = variantImage(selectedVariant, 'large') ?? primaryImage(product, 'large');
+  const fallbackMain = activeFinishOption
+    ? activeFinishOption.image
+    : (variantImage(selectedVariant, 'large') ?? primaryImage(product, 'large'));
   const mainSrc = mainImage ?? fallbackMain;
   const mainEntry = gallery.find((image) => image.url === mainSrc);
-  const mainIsLifestyle = mainEntry?.role === 'lifestyle';
+  const mainIsLifestyle =
+    mainEntry?.role === 'lifestyle' || (!mainEntry && activeFinishOption?.role === 'lifestyle');
 
   const range = priceRange(product);
   const displayPrice = selectedVariant
@@ -147,20 +182,24 @@ function ProductDetail({ product }: { product: ProductType }) {
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           {/* GALLERY */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="specimen-frame relative aspect-square overflow-hidden">
+            <div className="relative aspect-square overflow-hidden rounded-3xl border border-ink/10 bg-porcelain">
               <img
                 key={mainSrc}
                 src={mainSrc}
-                alt={`${product.name}${selectedVariant ? ` — ${variantLabel(selectedVariant)}` : ''}`}
-                className={
-                  mainIsLifestyle
-                    ? 'h-full w-full object-cover'
-                    : 'h-full w-full object-contain p-8 md:p-14'
-                }
+                alt={`${product.name}${activeFinishOption ? ` — ${activeFinishOption.finish}` : selectedVariant ? ` — ${variantLabel(selectedVariant)}` : ''}`}
+                className={cn(
+                  'media-fade h-full w-full',
+                  mainIsLifestyle ? 'object-cover' : 'object-contain p-8 md:p-14',
+                )}
               />
-              <span className="code absolute top-4 left-4 bg-chalk/92 px-2.5 py-1.5 text-[10px] tracking-[0.12em] text-ink/75 uppercase">
+              <span className="code absolute top-4 left-4 rounded-full bg-chalk/92 px-3 py-1.5 text-[10px] tracking-[0.12em] text-ink/75 uppercase backdrop-blur-sm">
                 {enquirySku}
               </span>
+              {activeFinishFallback && (
+                <span className="absolute bottom-4 left-4 rounded-full bg-chalk/92 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-ink/70 uppercase backdrop-blur-sm">
+                  Finish photo unavailable
+                </span>
+              )}
             </div>
 
             {gallery.length > 1 && (
@@ -174,11 +213,12 @@ function ProductDetail({ product }: { product: ProductType }) {
                       onClick={() => setMainImage(image.url)}
                       aria-label={`Show image ${index + 1} of ${gallery.length}`}
                       aria-pressed={active}
-                      className={`specimen-frame relative h-20 w-20 overflow-hidden transition-all ${
+                      className={cn(
+                        'relative h-20 w-20 overflow-hidden rounded-xl border border-ink/10 bg-porcelain transition-all',
                         active
                           ? 'outline-2 outline-blue outline-offset-2'
-                          : 'opacity-70 hover:opacity-100'
-                      }`}
+                          : 'opacity-70 hover:opacity-100',
+                      )}
                     >
                       <img
                         src={image.thumb}
@@ -244,33 +284,77 @@ function ProductDetail({ product }: { product: ProductType }) {
 
             {options.length > 0 && (
               <div className="mt-7 space-y-6">
-                {options.map((option) => (
-                  <fieldset key={option.name}>
-                    <legend className="eyebrow-text">
-                      {option.name} <span className="text-ink/35 normal-case">({option.values.length})</span>
-                    </legend>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {option.values.map((value) => {
-                        const active = selection[option.name] === value;
-                        return (
-                          <button
-                            key={value}
-                            type="button"
-                            onClick={() => chooseOption(option.name, value)}
-                            aria-pressed={active}
-                            className={`inline-flex min-h-11 items-center rounded-full border px-4 text-xs font-medium transition-colors ${
-                              active
-                                ? 'border-ink bg-ink text-chalk'
-                                : 'border-ink/18 text-ink/70 hover:border-ink/45 hover:text-ink'
-                            }`}
-                          >
-                            {value}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </fieldset>
-                ))}
+                {options.map((option) => {
+                  if (option.name === 'finish') {
+                    return (
+                      <fieldset key={option.name}>
+                        <legend className="eyebrow-text">
+                          Finish{' '}
+                          <span className="text-ink/35 normal-case">({option.values.length})</span>
+                        </legend>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {finishOptions.map((finishOption) => {
+                            const active = activeFinishOption?.finish === finishOption.finish;
+                            return (
+                              <button
+                                key={finishOption.finish}
+                                type="button"
+                                onClick={() => chooseOption('finish', finishOption.finish)}
+                                aria-pressed={active}
+                                aria-label={`${finishOption.finish}${finishOption.imageAvailable ? '' : ' — finish photo unavailable'}`}
+                                className={cn(
+                                  'inline-flex min-h-11 items-center gap-2.5 rounded-full border py-1 pr-4 pl-1.5 text-xs font-medium transition-colors',
+                                  active
+                                    ? 'border-ink bg-ink text-chalk'
+                                    : 'border-ink/15 bg-porcelain/70 text-ink/70 hover:border-ink/40 hover:text-ink',
+                                )}
+                              >
+                                <FinishSwatch option={finishOption} className="h-8 w-8" />
+                                <span>{finishOption.finish}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {activeFinishOption && !activeFinishOption.imageAvailable && (
+                          <p className="mt-3 text-xs leading-relaxed text-ink/55">
+                            Finish photo unavailable for {activeFinishOption.finish} — showing the product’s
+                            shared group photo.
+                          </p>
+                        )}
+                      </fieldset>
+                    );
+                  }
+
+                  return (
+                    <fieldset key={option.name}>
+                      <legend className="eyebrow-text">
+                        {option.name}{' '}
+                        <span className="text-ink/35 normal-case">({option.values.length})</span>
+                      </legend>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {option.values.map((value) => {
+                          const active = selection[option.name] === value;
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              onClick={() => chooseOption(option.name, value)}
+                              aria-pressed={active}
+                              className={cn(
+                                'inline-flex min-h-11 items-center rounded-full border px-4 text-xs font-medium transition-colors',
+                                active
+                                  ? 'border-ink bg-ink text-chalk'
+                                  : 'border-ink/15 text-ink/70 hover:border-ink/40 hover:text-ink',
+                              )}
+                            >
+                              {value}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+                  );
+                })}
               </div>
             )}
 
@@ -287,7 +371,7 @@ function ProductDetail({ product }: { product: ProductType }) {
             </div>
 
             {category?.set_offer && (
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-blue/25 bg-porcelain px-4 py-4">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-blue/20 bg-porcelain px-5 py-4">
                 <div>
                   <p className="eyebrow-text text-blue">Boxed set in this series</p>
                   <p className="mt-1.5 font-display text-xl">{category.set_offer.name}</p>
@@ -314,18 +398,10 @@ function ProductDetail({ product }: { product: ProductType }) {
                 <dt className="eyebrow-text">Series</dt>
                 <dd className="mt-1.5">{product.series ?? product.product_type}</dd>
               </div>
-              <div>
+              <div className="col-span-2">
                 <dt className="eyebrow-text">Category</dt>
                 <dd className="mt-1.5">{product.category_path}</dd>
               </div>
-              {options.length > 0 && (
-                <div>
-                  <dt className="eyebrow-text">Options</dt>
-                  <dd className="mt-1.5">
-                    {options.map((option) => `${option.name}: ${option.values.join(', ')}`).join(' · ')}
-                  </dd>
-                </div>
-              )}
             </dl>
           </div>
         </div>
@@ -342,58 +418,64 @@ function ProductDetail({ product }: { product: ProductType }) {
               </p>
             </div>
 
-            <div className="mt-7 overflow-x-auto border-y border-ink/10">
-              <table className="w-full min-w-[300px] border-collapse text-left text-sm">
-                <caption className="sr-only">
-                  Variants of {product.name} with SKU, options and MRP in INR
-                </caption>
-                <thead>
-                  <tr className="border-b border-ink/10">
-                    <th scope="col" className="py-3 pr-4 text-[9px] font-semibold tracking-[0.18em] text-ink/50 uppercase">
-                      SKU
-                    </th>
-                    <th scope="col" className="py-3 pr-4 text-[9px] font-semibold tracking-[0.18em] text-ink/50 uppercase">
-                      Options
-                    </th>
-                    <th
-                      scope="col"
-                      className="py-3 text-right text-[9px] font-semibold tracking-[0.18em] text-ink/50 uppercase"
-                    >
-                      MRP (INR)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {variants.map((variant) => {
-                    const active = selectedVariant?.sku === variant.sku;
-                    return (
-                      <tr
-                        key={variant.sku}
-                        className={`border-b border-ink/10 last:border-b-0 ${active ? 'bg-porcelain' : ''}`}
+            <div className="mt-7 overflow-hidden rounded-2xl border border-ink/10 bg-porcelain">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[300px] border-collapse text-left text-sm">
+                  <caption className="sr-only">
+                    Variants of {product.name} with SKU, options and MRP in INR
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-ink/10">
+                      <th scope="col" className="py-3 pr-4 pl-4 text-[9px] font-semibold tracking-[0.18em] text-ink/50 uppercase">
+                        SKU
+                      </th>
+                      <th scope="col" className="py-3 pr-4 text-[9px] font-semibold tracking-[0.18em] text-ink/50 uppercase">
+                        Options
+                      </th>
+                      <th
+                        scope="col"
+                        className="py-3 pr-4 text-right text-[9px] font-semibold tracking-[0.18em] text-ink/50 uppercase"
                       >
-                        <td className="py-3 pr-4">
-                          <button
-                            type="button"
-                            onClick={() => chooseVariant(variant)}
-                            aria-pressed={active}
-                            className={`code text-left text-[11px] underline decoration-1 underline-offset-4 transition-colors ${
-                              active
-                                ? 'text-ink decoration-ink'
-                                : 'text-blue decoration-blue/30 hover:decoration-blue'
-                            }`}
-                          >
-                            {variant.sku}
-                          </button>
-                        </td>
-                        <td className="py-3 pr-4 text-ink/65">{variantLabel(variant) || product.product_type}</td>
-                        <td className="py-3 text-right font-medium tabular-nums">
-                          {formatPrice(variant.price?.mrp ?? null)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                        MRP (INR)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {variants.map((variant) => {
+                      const active = selectedVariant?.sku === variant.sku;
+                      return (
+                        <tr
+                          key={variant.sku}
+                          className={cn(
+                            'border-b border-ink/10 last:border-b-0',
+                            active ? 'bg-chalk/80' : '',
+                          )}
+                        >
+                          <td className="py-3 pr-4 pl-4">
+                            <button
+                              type="button"
+                              onClick={() => chooseVariant(variant)}
+                              aria-pressed={active}
+                              className={cn(
+                                'code text-left text-[11px] underline decoration-1 underline-offset-4 transition-colors',
+                                active
+                                  ? 'text-ink decoration-ink'
+                                  : 'text-blue decoration-blue/30 hover:decoration-blue',
+                              )}
+                            >
+                              {variant.sku}
+                            </button>
+                          </td>
+                          <td className="py-3 pr-4 text-ink/65">{variantLabel(variant) || product.product_type}</td>
+                          <td className="py-3 pr-4 text-right font-medium tabular-nums">
+                            {formatPrice(variant.price?.mrp ?? null)}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </section>
         )}
@@ -402,8 +484,8 @@ function ProductDetail({ product }: { product: ProductType }) {
           <section className="mt-16 border-t border-ink/10 pt-10 md:mt-20 md:pt-14">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <Eyebrow>More from this category</Eyebrow>
-                <h2 className="display mt-3 text-3xl md:text-4xl">Related pieces.</h2>
+                <Eyebrow>Related</Eyebrow>
+                <h2 className="display mt-3 text-3xl md:text-4xl">More from this series.</h2>
               </div>
               <Link
                 to={`/collections/${product.category_id}`}

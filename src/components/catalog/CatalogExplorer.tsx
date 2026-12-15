@@ -144,7 +144,7 @@ export function CatalogExplorer({
 
   return (
     <div className={className}>
-      <div className="border-y border-ink/10 py-5">
+      <div className="rounded-2xl border border-ink/10 bg-porcelain/70 p-4 md:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
           <div className="relative w-full lg:max-w-md">
             <label htmlFor={searchId} className="sr-only">
@@ -152,7 +152,7 @@ export function CatalogExplorer({
             </label>
             <IconSearch
               size={17}
-              className="pointer-events-none absolute top-1/2 left-0 -translate-y-1/2 text-ink/45"
+              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink/45"
             />
             <input
               id={searchId}
@@ -160,7 +160,7 @@ export function CatalogExplorer({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search by name, code or finish"
-              className="h-12 w-full border-b border-ink/20 bg-transparent pr-4 pl-7 text-sm placeholder:text-ink/40 focus:border-ink focus:outline-none"
+              className="h-12 w-full rounded-full border border-ink/15 bg-porcelain pr-4 pl-11 text-sm placeholder:text-ink/40 focus:border-ink"
             />
           </div>
 
@@ -253,7 +253,7 @@ export function CatalogExplorer({
 
       {filtered.length > 0 ? (
         <>
-          <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-9 grid gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map((product, index) => (
               <ProductCard key={product.id} product={product} delay={(index % 4) * 0.04} />
             ))}
@@ -275,7 +275,7 @@ export function CatalogExplorer({
           )}
         </>
       ) : (
-        <div className="border-b border-ink/10 py-20 text-center">
+        <div className="mt-9 rounded-2xl border border-ink/10 bg-porcelain/70 px-6 py-16 text-center">
           <p className="font-display text-3xl">No products match those filters.</p>
           <p className="mt-3 text-sm text-ink/55">Try a different code, finish or collection.</p>
           <button

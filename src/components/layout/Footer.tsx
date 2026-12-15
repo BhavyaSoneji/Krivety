@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { childCategories, rootCategories } from '@/data/catalog';
+import { rootCategories } from '@/data/catalog';
 
 export function Footer() {
   const companyLinks = [
@@ -9,13 +9,13 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-ink/10 pt-14 md:pt-20">
+    <footer className="border-t border-ink/10 pt-12 md:pt-16">
       <div className="wrap">
-        <div className="grid gap-12 pb-14 md:grid-cols-[1.15fr_0.7fr_1.3fr_0.95fr] md:gap-10">
+        <div className="grid gap-10 pb-12 md:grid-cols-[1.3fr_0.7fr_0.9fr_1fr] md:gap-8">
           <div>
-            <img src="/logo-lockup.png" alt="KRIVETY — FOR LUXURY HOME" className="h-32 w-auto md:h-36" />
-            <p className="mt-5 max-w-xs text-xs leading-relaxed text-ink/60">
-              Bath accessories, shelves and door hardware. Based in Rajkot, Gujarat, with MRP prices shown openly.
+            <img src="/logo-lockup.png" alt="KRIVETY — FOR LUXURY HOME" className="h-24 w-auto md:h-28" />
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-ink/60">
+              Bath accessories, shelves and door hardware from Rajkot, Gujarat.
             </p>
           </div>
 
@@ -33,25 +33,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[9px] font-semibold tracking-[0.2em] text-ink/50 uppercase">Catalogue</h3>
-            <ul className="mt-4 space-y-4 text-sm text-ink/75">
+            <h3 className="text-[9px] font-semibold tracking-[0.2em] text-ink/50 uppercase">Collections</h3>
+            <ul className="mt-4 space-y-2 text-sm text-ink/75">
               {rootCategories().map((category) => (
                 <li key={category.id}>
-                  <Link
-                    to={`/collections/${category.id}`}
-                    className="font-medium text-ink transition-colors hover:text-blue"
-                  >
+                  <Link to={`/collections/${category.id}`} className="transition-colors hover:text-blue">
                     {category.name}
                   </Link>
-                  <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-ink/55">
-                    {childCategories(category.id).map((child) => (
-                      <li key={child.id}>
-                        <Link to={`/collections/${child.id}`} className="transition-colors hover:text-blue">
-                          {child.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
                 </li>
               ))}
             </ul>
@@ -62,13 +50,11 @@ export function Footer() {
             <address className="mt-4 text-sm leading-relaxed text-ink/65 not-italic">
               Shree Hari Enterprise
               <br />
-              Rajkot 360022
-              <br />
-              Gujarat, India
+              Rajkot 360022, Gujarat, India
             </address>
             <a
               href="tel:+918000145004"
-              className="mt-4 block text-sm font-medium text-ink transition-colors hover:text-blue"
+              className="mt-3 block text-sm font-medium text-ink transition-colors hover:text-blue"
             >
               +91 80001 45004
             </a>

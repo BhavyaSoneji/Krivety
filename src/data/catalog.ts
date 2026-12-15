@@ -229,16 +229,133 @@ export function finishSwatches(): { finish: string; image: string }[] {
   }));
 }
 
-export function categoryImage(category: Category, rendition: Rendition = 'large'): string {
-  const product = productsInBranch(category.id).find((item) => item.primary_image);
-  return product ? primaryImage(product, rendition) : `${import.meta.env.BASE_URL}logo-mark.png`;
+export type FinishOption = {
+  finish: string;
+  /** Large/medium/thumb rendition of the finish image, or the product fallback image. */
+  image: string;
+  medium: string;
+  thumb: string;
+  /** True only when this finish has its own, non-shared catalogue photograph. */
+  imageAvailable: boolean;
+  role: string;
+  alt: string;
+  variantSku: string | null;
+  variant: Variant | undefined;
+};
+
+export function productFinishOptions(product: Product): FinishOption[] {
+  const finishes = productFinishes(product);
+  if (!finishes.length) return [];
+  const variants = product.variants ?? [];
+
+  const entries = finishes.map((finish) => {
+    const finishVariants = variants.filter((variant) => String(variant.attributes?.finish) === finish);
+    let image: ProductImage | undefined;
+    let matchedVariant: Variant | undefined = finishVariants[0];
+    let variantSku: string | null = finishVariants[0]?.sku ?? null;
+    for (const variant of finishVariants) {
+      if (variant.images?.length) {
+        image = variant.images[0];
+        matchedVariant = variant;
+        variantSku = variant.sku;
+        break;
+      }
+    }
+    return { finish, image, variant: matchedVariant, variantSku };
+  });
+
+  // A photograph reused across several finishes cannot honestly represent one colour.
+  const urlCounts = new Map<string, number>();
+  for (const entry of entries) {
+    if (!entry.image?.url) continue;
+    urlCounts.set(entry.image.url, (urlCounts.get(entry.image.url) ?? 0) + 1);
+  }
+
+  const primaryEntry =
+    product.images?.find((image) => image.url === product.primary_image) ?? product.images?.[0];
+
+  return entries.map((entry) => {
+    const imageAvailable = Boolean(entry.image?.url && (urlCounts.get(entry.image.url) ?? 0) === 1);
+    if (imageAvailable && entry.image) {
+      return {
+        finish: entry.finish,
+        image: renditionUrl(entry.image, 'large'),
+        medium: renditionUrl(entry.image, 'medium'),
+        thumb: renditionUrl(entry.image, 'thumb'),
+        imageAvailable: true,
+        role: entry.image.role,
+        alt: entry.image.alt || `${product.name} — ${entry.finish}`,
+        variantSku: entry.variantSku,
+        variant: entry.variant,
+      };
+    }
+    return {
+      finish: entry.finish,
+      image: primaryImage(product, 'large'),
+      medium: primaryImage(product, 'medium'),
+      thumb: primaryImage(product, 'thumb'),
+      imageAvailable: false,
+      role: primaryEntry?.role ?? 'product',
+      alt: primaryEntry?.alt || product.name,
+      variantSku: entry.variantSku,
+      variant: entry.variant,
+    };
+  });
 }
 
-export function categoryBanner(category: Category): string {
-  if (category.id === 'bathroom-accessories') {
-    return imageUrl('images/categories/luxe-304-series/banner-01_large.webp');
+/** The finish that matches the product's primary image, or the first listed finish. */
+export function defaultFinishOption(product: Product): FinishOption | undefined {
+  const options = productFinishOptions(product);
+  if (!options.length) return undefined;
+  const primary = primaryImage(product, 'large');
+  return options.find((option) => option.image === primary) ?? options[0];
+}
+
+export type CategoryVisual = { src: string; role: string; alt: string };
+
+export function categoryVisual(category: Category, rendition: Rendition = 'large'): CategoryVisual {
+  const products = productsInBranch(category.id);
+  for (const product of products) {
+    const lifestyle = product.images?.find((image) => image.role === 'lifestyle');
+    if (lifestyle) {
+      return {
+        src: renditionUrl(lifestyle, rendition),
+        role: 'lifestyle',
+        alt: lifestyle.alt || product.name,
+      };
+    }
   }
-  return categoryImage(category, 'large');
+  for (const product of products) {
+    const primary =
+      product.images?.find((image) => image.url === product.primary_image) ?? product.images?.[0];
+    if (primary) {
+      return {
+        src: renditionUrl(primary, rendition),
+        role: primary.role,
+        alt: primary.alt || product.name,
+      };
+    }
+  }
+  return { src: `${import.meta.env.BASE_URL}logo-mark.png`, role: 'product', alt: category.name };
+}
+
+export function categoryImage(category: Category, rendition: Rendition = 'large'): string {
+  return categoryVisual(category, rendition).src;
+}
+
+export function categoryHeroVisual(category: Category, rendition: Rendition = 'large'): CategoryVisual {
+  if (category.id === 'bathroom-accessories') {
+    return {
+      src: imageUrl(`images/categories/luxe-304-series/banner-01_${rendition}.webp`),
+      role: 'lifestyle',
+      alt: 'Luxe 304 bath accessories arranged on dark stone',
+    };
+  }
+  return categoryVisual(category, rendition);
+}
+
+export function categoryBanner(category: Category, rendition: Rendition = 'large'): string {
+  return categoryHeroVisual(category, rendition).src;
 }
 
 export function categoryFinishes(categoryId: string): string[] {

@@ -5,17 +5,19 @@ import { Button } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { IconArrowUpRight } from '@/components/ui/Icons';
 import { ProductCard } from '@/components/ui/ProductCard';
+import { SeriesCard } from '@/components/ui/SeriesCard';
 import SplitText from '@/components/ui/SplitText';
 import {
   ancestorCategories,
-  categoryBanner,
   categoryFinishes,
+  categoryHeroVisual,
   categorySizes,
   childCategories,
   formatPrice,
   getCategory,
   productsInBranch,
 } from '@/data/catalog';
+import { cn } from '@/lib/cn';
 
 export function Category() {
   const { categoryId = '' } = useParams();
@@ -44,10 +46,11 @@ export function Category() {
   const trail = ancestorCategories(category.id);
   const finishes = categoryFinishes(category.id);
   const sizes = categorySizes(category.id);
+  const visual = categoryHeroVisual(category, 'large');
 
   return (
     <div>
-      <div className="wrap pt-10 pb-14 md:pt-14 md:pb-20">
+      <div className="wrap pt-8 md:pt-10">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-[10px] font-semibold tracking-[0.16em] text-ink/50 uppercase">
             <li>
@@ -80,7 +83,7 @@ export function Category() {
           </ol>
         </nav>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+        <div className="mt-6 grid gap-8 pb-12 md:pb-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12">
           <div>
             <Eyebrow>{isRoot ? 'Collection' : category.code_prefix ? `${category.code_prefix} series` : 'Series'}</Eyebrow>
             <SplitText
@@ -90,54 +93,58 @@ export function Category() {
               splitType="words"
               textAlign="left"
             />
+
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/65">
+              {isRoot
+                ? `${children.length} ${children.length === 1 ? 'series' : 'series and ranges'}, ${products.length} products in all.`
+                : `${products.length} ${products.length === 1 ? 'product' : 'products'} in this series.`}
+            </p>
+
+            <dl className="mt-6 flex flex-wrap gap-2 text-sm">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-ink/12 bg-porcelain px-4 py-2">
+                <dt className="eyebrow-text text-[9px]">Products</dt>
+                <dd className="font-medium tabular-nums">{products.length}</dd>
+              </div>
+              {finishes.length > 0 && (
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-ink/12 bg-porcelain px-4 py-2">
+                  <dt className="eyebrow-text text-[9px]">Finishes</dt>
+                  <dd>{isRoot ? finishes.length : finishes.join(' · ')}</dd>
+                </div>
+              )}
+              {!isRoot && sizes.length > 0 && (
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-ink/12 bg-porcelain px-4 py-2">
+                  <dt className="eyebrow-text text-[9px]">Sizes</dt>
+                  <dd>{sizes.join(' · ')}</dd>
+                </div>
+              )}
+            </dl>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-ink/65 lg:pb-1">
-            {isRoot
-              ? `${children.length} ${children.length === 1 ? 'series' : 'series and ranges'}, ${products.length} products in all. Names, finishes and MRP prices are shown as catalogued.`
-              : `${products.length} ${products.length === 1 ? 'product' : 'products'} in this series, with codes, options and MRP prices shown as catalogued.`}
-          </p>
+
+          <Reveal>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-ink/10 bg-porcelain md:aspect-[16/11]">
+              <img
+                src={visual.src}
+                alt={visual.alt}
+                className={cn(
+                  'h-full w-full',
+                  visual.role === 'lifestyle' ? 'object-cover' : 'object-contain p-8 md:p-14',
+                )}
+              />
+            </div>
+          </Reveal>
         </div>
 
-        <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-ink/10 pt-6 text-sm">
-          <div>
-            <dt className="eyebrow-text">Products</dt>
-            <dd className="mt-1.5 font-medium tabular-nums">{products.length}</dd>
-          </div>
-          {finishes.length > 0 && (
-            <div>
-              <dt className="eyebrow-text">Finishes</dt>
-              <dd className="mt-1.5">{finishes.join(' · ')}</dd>
-            </div>
-          )}
-          {sizes.length > 0 && (
-            <div>
-              <dt className="eyebrow-text">Sizes</dt>
-              <dd className="mt-1.5">{sizes.join(' · ')}</dd>
-            </div>
-          )}
-        </dl>
-
-        {isRoot && (
-          <Reveal className="mt-10 overflow-hidden">
-            <img
-              src={categoryBanner(category)}
-              alt={`${category.name} — catalogue photography`}
-              className="specimen-frame aspect-[16/9] w-full object-cover md:aspect-[21/8]"
-            />
-          </Reveal>
-        )}
-
         {category.set_offer && (
-          <Reveal className="mt-10">
-            <div className="flex flex-wrap items-center justify-between gap-6 border-y border-ink/15 py-6">
+          <Reveal className="mb-12 md:mb-16">
+            <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-blue/20 bg-porcelain px-5 py-4 md:px-6">
               <div>
                 <p className="eyebrow-text text-blue">Boxed set</p>
-                <h2 className="display mt-2 text-3xl md:text-4xl">{category.set_offer.name}</h2>
+                <h2 className="display mt-1.5 text-2xl md:text-3xl">{category.set_offer.name}</h2>
               </div>
-              <div className="flex flex-wrap items-center gap-6">
+              <div className="flex flex-wrap items-center gap-5">
                 <div className="text-right">
                   <p className="eyebrow-text">Set MRP</p>
-                  <p className="mt-1.5 text-lg font-semibold tabular-nums">{formatPrice(category.set_offer.price)}</p>
+                  <p className="mt-1 text-base font-semibold tabular-nums">{formatPrice(category.set_offer.price)}</p>
                 </div>
                 <Button to={`/contact?set=${encodeURIComponent(category.id)}`} variant="solid">
                   Enquire about this set
@@ -149,52 +156,37 @@ export function Category() {
       </div>
 
       {isRoot && children.length > 0 && (
-        <section className="wrap pb-14 md:pb-20">
+        <section className="wrap border-t border-ink/10 pt-12 pb-2 md:pt-16">
           <Reveal>
             <Eyebrow>Series &amp; ranges</Eyebrow>
-            <h2 className="display mt-4 text-3xl md:text-4xl">Inside {category.name.toLowerCase()}.</h2>
+            <h2 className="display mt-3 text-3xl md:text-4xl">Inside {category.name.toLowerCase()}.</h2>
           </Reveal>
-          <div className="mt-8 grid gap-x-8 gap-y-0 border-t border-ink/10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
             {children.map((child, index) => (
-              <Reveal key={child.id} delay={Math.min(index * 0.03, 0.18)}>
-                <Link
-                  to={`/collections/${child.id}`}
-                  className="group flex items-baseline justify-between gap-4 border-b border-ink/10 py-4 text-sm transition-colors hover:text-blue"
-                >
-                  <span className="flex items-baseline gap-3">
-                    <span className="code text-[10px] text-ink/40">{String(index + 1).padStart(2, '0')}</span>
-                    <span className="font-medium">{child.name}</span>
-                  </span>
-                  <span
-                    className={`text-[10px] tracking-[0.12em] uppercase tabular-nums ${
-                      child.set_offer ? 'text-blue' : 'text-ink/50'
-                    }`}
-                  >
-                    {child.set_offer ? formatPrice(child.set_offer.price) : `${child.product_count ?? 0} products`}
-                  </span>
-                </Link>
-              </Reveal>
+              <SeriesCard key={child.id} category={child} delay={Math.min(index * 0.03, 0.15)} />
             ))}
           </div>
         </section>
       )}
 
-      <section className="wrap pb-20 md:pb-28">
+      <section className="wrap py-14 md:py-20">
         {isRoot ? (
           <CatalogExplorer products={products} />
         ) : (
           <>
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-4">
               <h2 className="display text-3xl md:text-4xl">Products in this series</h2>
-              <p className="eyebrow-text">{products.length} products</p>
+              <p className="eyebrow-text">
+                {products.length} {products.length === 1 ? 'product' : 'products'}
+              </p>
             </div>
-            <div className="mt-9 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {products.map((product, index) => (
                 <ProductCard key={product.id} product={product} delay={(index % 4) * 0.04} />
               ))}
             </div>
 
-            {parent && (
+            {parent && siblings.length > 0 && (
               <div className="mt-16 border-t border-ink/10 pt-8">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <p className="eyebrow-text">More in {parent.name}</p>
