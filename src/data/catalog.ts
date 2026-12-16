@@ -307,6 +307,10 @@ export function productFinishOptions(product: Product): FinishOption[] {
 export function defaultFinishOption(product: Product): FinishOption | undefined {
   const options = productFinishOptions(product);
   if (!options.length) return undefined;
+  for (const finish of ['Chrome', 'Silver', 'Metal', 'Metallic', 'Standard']) {
+    const preferred = options.find((option) => option.finish.toLowerCase() === finish.toLowerCase());
+    if (preferred) return preferred;
+  }
   const primary = primaryImage(product, 'large');
   return options.find((option) => option.image === primary) ?? options[0];
 }
@@ -386,21 +390,21 @@ export function categoryImage(category: Category, rendition: Rendition = 'large'
 export function categoryHeroVisual(category: Category, rendition: Rendition = 'large'): CategoryVisual {
   if (category.id === 'bathroom-accessories') {
     return {
-      src: imageUrl(`images/categories/luxe-304-series/banner-01_${rendition}.webp`),
+      src: imageUrl(`images/categories/vertex-series/cover-01_${rendition}.webp`),
       role: 'lifestyle',
-      alt: 'Luxe 304 bath accessories arranged on dark stone',
+      alt: 'Vertex bathroom accessories',
     };
   }
   if (category.id === 'bathroom-shelves') {
     return {
-      src: imageUrl(`images/shelf-titan-series/stk-013/stk-013-all-01_${rendition}.webp`),
+      src: imageUrl(`images/categories/shelf-titan-series/cover-01_${rendition}.webp`),
       role: 'lifestyle',
       alt: 'KRIVETY Titan bathroom shelf against a blue wall',
     };
   }
   if (category.id === 'door-hardware') {
     return {
-      src: imageUrl(`images/main-door-handles/k-4001/k-4001-all-01_${rendition}.webp`),
+      src: imageUrl(`images/categories/main-door-handles/cover-01_${rendition}.webp`),
       role: 'lifestyle',
       alt: 'KRIVETY main door handles in several finishes',
     };

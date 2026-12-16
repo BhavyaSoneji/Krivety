@@ -10,3 +10,7 @@ All components below are free/open-source and installed as source code in this r
 | Smooth scroll | Lenis, synced to ScrollTrigger | dependency |
 
 Motion ownership: GSAP for the scroll-linked collection stack, Motion for carousel and interface transitions, Lenis as the only smooth scroller. The historical SplitText component remains in the repository but is not used by the redesigned pages.
+
+The ECO series collection thumbnail (`ecommerce_catalog/images/eco-series-editorial.png`) was generated with OpenAI image generation using KRIVETY ECO product photographs as references. It is editorial imagery, not a product listing photograph.
+
+The Kia series collection thumbnail (`ecommerce_catalog/images/kia-series-editorial.png`) was generated with OpenAI image generation using KRIVETY Kia product photographs as references. It is editorial imagery, not a product listing photograph.

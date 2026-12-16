@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Reveal } from '@/components/motion/Reveal';
 import { FinishSwatch } from '@/components/ui/FinishSwatch';
@@ -16,15 +16,18 @@ export function ProductCard({
   product,
   className,
   delay = 0,
+  preferredFinish,
 }: {
   product: Product;
   className?: string;
   delay?: number;
+  preferredFinish?: string | null;
 }) {
   const finishOptions = productFinishOptions(product);
   const defaultOption = defaultFinishOption(product);
-  const [selectedFinish, setSelectedFinish] = useState<string | null>(defaultOption?.finish ?? null);
-  const selected = finishOptions.find((option) => option.finish === selectedFinish) ?? finishOptions[0];
+  const [selectedFinish, setSelectedFinish] = useState<string | null>(null);
+  useEffect(() => { setSelectedFinish(null); }, [preferredFinish]);
+  const selected = finishOptions.find((option) => option.finish === (selectedFinish ?? preferredFinish)) ?? defaultOption ?? finishOptions[0];
 
   const primaryEntry = product.images?.find((image) => image.url === product.primary_image) ?? product.images?.[0];
   const media = selected

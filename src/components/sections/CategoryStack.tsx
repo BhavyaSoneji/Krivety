@@ -7,9 +7,9 @@ import { IconArrowUpRight } from '@/components/ui/Icons';
 import { childCategories, imageUrl, productsInBranch, rootCategories } from '@/data/catalog';
 
 const stackImages: Record<string, string> = {
-  'bathroom-accessories': 'images/categories/luxe-304-series/banner-01_large.webp',
-  'bathroom-shelves': 'images/shelf-titan-series/stk-013/stk-013-all-01_large.webp',
-  'door-hardware': 'images/main-door-handles/k-4001/k-4001-all-01_large.webp',
+  'bathroom-accessories': 'images/categories/flux-series/cover-01_large.webp',
+  'bathroom-shelves': 'images/shelf-plate-series/spk-001/spk-001-all-05_large.webp',
+  'door-hardware': 'images/knobs/k-5001/k-5001-all-01_large.webp',
 };
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
