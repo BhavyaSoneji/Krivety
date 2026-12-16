@@ -391,6 +391,20 @@ export function categoryHeroVisual(category: Category, rendition: Rendition = 'l
       alt: 'Luxe 304 bath accessories arranged on dark stone',
     };
   }
+  if (category.id === 'bathroom-shelves') {
+    return {
+      src: imageUrl(`images/shelf-titan-series/stk-013/stk-013-all-01_${rendition}.webp`),
+      role: 'lifestyle',
+      alt: 'KRIVETY Titan bathroom shelf against a blue wall',
+    };
+  }
+  if (category.id === 'door-hardware') {
+    return {
+      src: imageUrl(`images/main-door-handles/k-4001/k-4001-all-01_${rendition}.webp`),
+      role: 'lifestyle',
+      alt: 'KRIVETY main door handles in several finishes',
+    };
+  }
   return categoryVisual(category, rendition);
 }
 

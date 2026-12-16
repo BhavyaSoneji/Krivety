@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { ProductCard } from '@/components/ui/ProductCard';
 import { IconSearch } from '@/components/ui/Icons';
 import {
@@ -33,6 +33,7 @@ export function CatalogExplorer({
 }) {
   const [params, setParams] = useSearchParams();
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const searchId = useId();
   const finishId = useId();
   const sortId = useId();
@@ -122,6 +123,20 @@ export function CatalogExplorer({
     return sorted;
   }, [products, query, range, finish, sort, showRangeFilter]);
 
+  const suggestions = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (needle.length < 2) return [];
+    return products.filter((product) =>
+      product.name.toLowerCase().includes(needle) ||
+      product.sku.toLowerCase().includes(needle) ||
+      product.variants.some((variant) => variant.sku.toLowerCase().includes(needle)),
+    ).sort((a, b) => {
+      const aExact = a.sku.toLowerCase().startsWith(needle) || a.name.toLowerCase().startsWith(needle);
+      const bExact = b.sku.toLowerCase().startsWith(needle) || b.name.toLowerCase().startsWith(needle);
+      return Number(bExact) - Number(aExact);
+    }).slice(0, 5);
+  }, [products, query]);
+
   useEffect(() => {
     setVisible(PAGE_SIZE);
   }, [query, range, finish, sort]);
@@ -146,22 +161,27 @@ export function CatalogExplorer({
     <div className={className}>
       <div className="rounded-2xl border border-ink/10 bg-porcelain/70 p-4 md:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-          <div className="relative w-full lg:max-w-md">
+          <div className="relative w-full lg:max-w-md" onFocus={() => setSuggestionsOpen(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setSuggestionsOpen(false); }}>
             <label htmlFor={searchId} className="sr-only">
               Search products
             </label>
             <IconSearch
               size={17}
-              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ink/45"
+              className="pointer-events-none absolute top-6 left-4 -translate-y-1/2 text-ink/45"
             />
             <input
               id={searchId}
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => { if (event.key === 'Escape') setSuggestionsOpen(false); }}
               placeholder="Search by name, code or finish"
-              className="h-12 w-full rounded-full border border-ink/15 bg-porcelain pr-4 pl-11 text-sm placeholder:text-ink/40 focus:border-ink"
+              autoComplete="off"
+              className="h-12 w-full rounded-lg border border-ink/15 bg-porcelain pr-4 pl-11 text-sm placeholder:text-ink/40 focus:border-ink"
             />
+            {suggestionsOpen && suggestions.length > 0 && <div className="absolute inset-x-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded-lg border border-ink/15 bg-white shadow-xl" role="region" aria-label="Matching products">
+              {suggestions.map((product) => <Link key={product.id} to={`/products/${product.slug}`} className="flex items-center justify-between gap-4 border-b border-ink/10 px-4 py-3 text-sm last:border-0 hover:bg-chalk focus:bg-chalk"><span className="truncate">{product.name}</span><span className="shrink-0 font-mono text-xs text-ink/55">{product.sku}</span></Link>)}
+            </div>}
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">

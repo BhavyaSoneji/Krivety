@@ -18,7 +18,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, anchors: true });
     lenisInstance = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -29,6 +29,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
 
     return () => {
       gsap.ticker.remove(tick);

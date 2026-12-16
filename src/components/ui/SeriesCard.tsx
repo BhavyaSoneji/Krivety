@@ -18,7 +18,7 @@ export function SeriesCard({
   return (
     <Reveal delay={delay} className={cn('h-full', className)}>
       <Link to={`/collections/${category.id}`} className="group flex h-full flex-col">
-        <div className="relative aspect-[31/40] overflow-hidden rounded-2xl border border-ink/10 bg-porcelain">
+        <div className="relative aspect-[31/40] overflow-hidden rounded-xl bg-porcelain">
           <img
             src={visual.src}
             alt={visual.alt}
@@ -37,8 +37,8 @@ export function SeriesCard({
           )}
         </div>
         <div className="mt-3">
-          <h3 className="font-display text-lg leading-tight sm:text-xl md:text-2xl">{category.name}</h3>
-          <p className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-ink/45 uppercase">
+          <h3 className="text-lg font-medium leading-tight tracking-[-.025em] sm:text-xl md:text-2xl">{category.name}</h3>
+          <p className="mt-1 text-xs text-ink/55">
             {count} {count === 1 ? 'product' : 'products'}
           </p>
         </div>

@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { IconArrowRight, IconPhone } from '@/components/ui/Icons';
-import SplitText from '@/components/ui/SplitText';
 import { cn } from '@/lib/cn';
 
 export function EnquiryBand({ className }: { className?: string }) {
@@ -10,13 +9,7 @@ export function EnquiryBand({ className }: { className?: string }) {
       <div className="wrap flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-16">
         <div>
           <Eyebrow className="text-chalk/70">Enquiries</Eyebrow>
-          <SplitText
-            text="Talk to us."
-            tag="h2"
-            className="display mt-4 text-5xl text-chalk md:text-7xl"
-            splitType="words"
-            textAlign="left"
-          />
+          <h2 className="mt-4 text-5xl font-medium tracking-[-.05em] text-chalk md:text-7xl">Talk to us.</h2>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-chalk/80">
             For stock, finishes, dealer pricing or the full catalogue.
           </p>

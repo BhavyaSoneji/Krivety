@@ -37,7 +37,7 @@ export function ProductCard({
   return (
     <Reveal delay={delay} className={cn('h-full', className)}>
       <article className="group flex h-full flex-col">
-        <div className="relative overflow-hidden rounded-2xl border border-ink/10 bg-porcelain">
+        <div className="relative overflow-hidden rounded-xl bg-porcelain">
           <Link
             to={`/products/${product.slug}`}
             className="block aspect-square focus-visible:outline-offset-[-4px]"
@@ -116,7 +116,7 @@ export function ProductCard({
             {product.product_type}
             {selected && finishOptions.length > 1 ? ` · ${selected.finish}` : ''}
           </p>
-          <h3 className="mt-1.5 font-display text-[1.3rem] leading-[1.05] md:text-2xl">{product.name}</h3>
+          <h3 className="mt-1.5 text-[1.1rem] font-medium leading-tight tracking-[-.025em] md:text-xl">{product.name}</h3>
           <div className="mt-auto flex items-baseline justify-between gap-3 pt-3">
             <span className="eyebrow-text text-[9px]">MRP</span>
             <span className="text-[13px] font-semibold tabular-nums">{price}</span>

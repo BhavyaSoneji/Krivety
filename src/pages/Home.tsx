@@ -1,254 +1,49 @@
 import { Link } from 'react-router';
-import { Reveal } from '@/components/motion/Reveal';
 import { HeroCarousel } from '@/components/sections/HeroCarousel';
-import { Button } from '@/components/ui/Button';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { IconArrowUpRight } from '@/components/ui/Icons';
+import { CategoryStack } from '@/components/sections/CategoryStack';
 import { ProductCard } from '@/components/ui/ProductCard';
-import SplitText from '@/components/ui/SplitText';
-import {
-  catalog,
-  categoryHeroVisual,
-  categoryVisual,
-  childCategories,
-  finishValues,
-  formatPrice,
-  productsInBranch,
-  rootCategories,
-  setOffers,
-  type Category,
-} from '@/data/catalog';
-import { cn } from '@/lib/cn';
-
-function CollectionTile({
-  category,
-  index,
-  className,
-}: {
-  category: Category;
-  index: number;
-  className?: string;
-}) {
-  const children = childCategories(category.id);
-  const count = productsInBranch(category.id).length;
-
-  return (
-    <Link
-      to={`/collections/${category.id}`}
-      className={cn(
-        'group relative isolate block overflow-hidden rounded-3xl bg-ink text-chalk focus-visible:outline-offset-[-4px]',
-        className,
-      )}
-    >
-      <img
-        src={categoryHeroVisual(category, 'large').src}
-        alt=""
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.035]"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,26,38,0.86)_0%,rgba(11,26,38,0.28)_48%,rgba(11,26,38,0.1)_100%)]"
-      />
-      <div className="relative z-10 flex h-full flex-col justify-between p-6 md:p-8">
-        <div className="flex items-start justify-between gap-4">
-          <span className="code text-[10px] tracking-[0.16em] text-chalk/70">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className="text-[10px] font-semibold tracking-[0.18em] text-chalk/75 uppercase">
-            {count} products
-          </span>
-        </div>
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h3 className="display text-3xl leading-none md:text-5xl">{category.name}</h3>
-            <p className="mt-3 text-[10px] font-semibold tracking-[0.18em] text-chalk/70 uppercase">
-              {children.length} {children.length === 1 ? 'range' : 'ranges'}
-            </p>
-          </div>
-          <span
-            aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-chalk/40 transition-colors duration-300 group-hover:border-chalk group-hover:bg-chalk group-hover:text-ink"
-          >
-            <IconArrowUpRight size={18} />
-          </span>
-        </div>
-      </div>
-    </Link>
-  );
-}
+import { Reveal } from '@/components/motion/Reveal';
+import { catalog, categoryHeroVisual, childCategories, productsInBranch, rootCategories, setOffers } from '@/data/catalog';
 
 export function Home() {
   const roots = rootCategories();
-  const rangeCount = catalog.categories.filter((category) => category.parent_id).length;
-  const offers = setOffers();
-  const featuredIds = ['LUX-101', 'LUX-102', 'LUX-103'];
-  const featured = catalog.products.filter((product) => featuredIds.includes(product.sku));
+  const accessory = roots.find((item) => item.id === 'bathroom-accessories');
+  const shelves = roots.find((item) => item.id === 'bathroom-shelves');
+  const hardware = roots.find((item) => item.id === 'door-hardware');
+  const featured = catalog.products.filter((item) => ['LUX-101', 'NOV-104', 'VER-108', 'K-1001'].includes(item.sku));
+  const offers = setOffers().slice(0, 4);
 
-  const figures: [string, string][] = [
-    [String(roots.length).padStart(2, '0'), 'Collections'],
-    [String(rangeCount).padStart(2, '0'), 'Series & ranges'],
-    [String(catalog.products.length), 'Products'],
-    [String(finishValues().length), 'Finishes'],
-  ];
+  return <>
+    <HeroCarousel />
 
-  return (
-    <>
-      <HeroCarousel />
-
-      {/* STATEMENT */}
-      <section className="border-t border-ink/10 py-16 md:py-24">
-        <div className="wrap grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-          <Reveal>
-            <Eyebrow>The house</Eyebrow>
-            <SplitText
-              text="A considered line for the rooms you use most."
-              tag="h2"
-              className="display mt-5 max-w-3xl text-4xl md:text-6xl"
-              splitType="words"
-              textAlign="left"
-            />
-          </Reveal>
-          <Reveal delay={0.08} className="self-end">
-            <p className="max-w-md text-sm leading-relaxed text-ink/65">
-              KRIVETY is a bath accessories and hardware brand from Rajkot, Gujarat — with every piece listed by
-              code, finish and MRP in INR.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-5">
-              <Button to="/collections">Explore the catalogue</Button>
-              <Link
-                to="/contact"
-                className="inline-flex min-h-11 items-center gap-2 text-[11px] font-semibold tracking-[0.16em] uppercase underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink"
-              >
-                Talk to us
-                <IconArrowUpRight size={14} />
-              </Link>
-            </div>
-          </Reveal>
+    <section className="bg-porcelain py-20 md:py-32" aria-labelledby="collections-heading">
+      <div className="wrap">
+        <div className="mb-10 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+          <div><p className="text-sm font-medium text-blue">KRIVETY collections</p><h2 id="collections-heading" className="mt-3 max-w-3xl text-5xl font-medium tracking-[-.055em] md:text-7xl">For the rooms you live in.</h2></div>
+          <Link to="/collections" className="w-max border-b border-blue pb-2 text-sm font-semibold text-blue">Browse the full catalogue â†—</Link>
         </div>
-
-        <div className="wrap mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-ink/10 pt-8 md:mt-16 md:grid-cols-4">
-          {figures.map(([value, label], index) => (
-            <Reveal key={label} delay={index * 0.05}>
-              <p className="display text-4xl tabular-nums md:text-5xl">{value}</p>
-              <p className="eyebrow-text mt-2.5">{label}</p>
-            </Reveal>
-          ))}
+        {accessory && <Reveal><Link to={`/collections/${accessory.id}`} className="group grid overflow-hidden rounded-2xl bg-[#e5e9e9] md:grid-cols-[1.2fr_.8fr]">
+          <div className="h-[420px] overflow-hidden md:h-[600px]"><img src={categoryHeroVisual(accessory).src} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" /></div>
+          <div className="flex flex-col justify-between p-7 md:p-12"><span className="text-sm text-ink/55">{childCategories(accessory.id).length} series Â· {productsInBranch(accessory.id).length} products</span><div><h3 className="max-w-sm text-4xl font-medium tracking-[-.045em] md:text-6xl">Bathroom accessories</h3><p className="mt-5 max-w-sm text-sm leading-relaxed text-ink/65">Explore each series, piece and available finish.</p><span className="mt-8 inline-block border-b border-ink pb-2 text-sm font-semibold">Explore collection â†—</span></div></div>
+        </Link></Reveal>}
+        <div className="mt-5 grid gap-5 md:grid-cols-2 md:items-start">
+          {[shelves, hardware].filter((item) => item != null).map((category, index) => <Reveal key={category.id} className={index === 1 ? 'md:pt-20' : ''}><Link to={`/collections/${category.id}`} className="group block"><div className="h-[360px] overflow-hidden rounded-2xl bg-tile md:h-[460px]"><img src={categoryHeroVisual(category).src} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" /></div><div className="mt-5 flex items-center justify-between gap-5"><h3 className="text-2xl font-medium tracking-[-.035em] md:text-3xl">{category.name}</h3><span className="text-sm text-blue">Explore â†—</span></div></Link></Reveal>)}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* COLLECTION INDEX */}
-      <section className="wrap pb-16 md:pb-24">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Eyebrow>Collections</Eyebrow>
-            <h2 className="display mt-4 text-4xl md:text-5xl">Start with a collection.</h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-ink/60">
-            Bath accessories, bathroom shelves and door hardware.
-          </p>
-        </Reveal>
+    <section className="bg-[#e4e9eb] py-20 md:py-28" aria-labelledby="stack-heading">
+      <div className="wrap mb-8 md:mb-12"><p className="text-sm font-medium text-blue">Browse by collection</p><h2 id="stack-heading" className="mt-3 max-w-3xl text-4xl font-medium tracking-[-.05em] md:text-6xl">Three parts of the home. One catalogue.</h2><p className="mt-5 max-w-lg text-sm leading-relaxed text-ink/65">Scroll through the collections, or open one directly to see its series and products.</p></div>
+      <CategoryStack />
+    </section>
 
-        <div className="mt-9 grid gap-4 md:gap-5 lg:grid-cols-12 lg:grid-rows-2">
-          {roots.map((category, index) => (
-            <Reveal
-              key={category.id}
-              delay={index * 0.06}
-              className={cn('h-full', index === 0 ? 'lg:col-span-7 lg:row-span-2' : 'lg:col-span-5')}
-            >
-              <CollectionTile
-                category={category}
-                index={index}
-                className={cn(
-                  'h-full w-full',
-                  index === 0
-                    ? 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[620px]'
-                    : 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[300px]',
-                )}
-              />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+    <section data-surface="dark" className="grid bg-ink text-white md:grid-cols-2" aria-labelledby="story-heading">
+      <div className="order-2 flex flex-col justify-center px-[max(24px,5vw)] py-20 md:order-1 md:py-28"><p className="text-sm text-sky">About KRIVETY</p><h2 id="story-heading" className="mt-4 max-w-lg text-4xl font-medium tracking-[-.05em] md:text-6xl">Details that finish a room.</h2><p className="mt-7 max-w-md text-sm leading-relaxed text-white/70">KRIVETY brings bathroom accessories, shelves and door hardware together in a catalogue where each piece has a name, code, finish and MRP.</p><Link to="/about" className="mt-10 w-max border-b border-white/70 pb-2 text-sm font-semibold">The company â†—</Link></div>
+      <img src="/categories/vertex-series/cover-01_large.webp" alt="Vertex bathroom accessories" loading="lazy" className="order-1 h-[440px] w-full object-cover md:order-2 md:h-full md:min-h-[620px]" />
+    </section>
 
-      {/* BOXED SETS */}
-      <section data-surface="dark" className="bg-ink py-16 text-chalk md:py-24">
-        <div className="wrap">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Eyebrow className="text-chalk/55">Boxed sets</Eyebrow>
-              <h2 className="display mt-4 max-w-xl text-4xl text-chalk md:text-5xl">
-                Sets, priced alongside the series.
-              </h2>
-            </div>
-            <p className="text-[11px] text-chalk/45">All prices are MRP in INR.</p>
-          </Reveal>
+    <section className="bg-porcelain py-20 md:py-28" aria-labelledby="sets-heading"><div className="wrap"><div className="flex flex-wrap items-end justify-between gap-5"><div><p className="text-sm font-medium text-blue">Boxed sets</p><h2 id="sets-heading" className="mt-3 text-4xl font-medium tracking-[-.05em] md:text-6xl">Pieces that belong together.</h2></div><p className="text-sm text-ink/55">All prices are MRP in INR.</p></div><div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{offers.map(({ category, offer }) => <Link key={category.id} to={`/collections/${category.id}`} className="group"><div className="aspect-[4/5] overflow-hidden rounded-xl bg-tile"><img src={`/categories/${category.id}/cover-01_medium.webp`} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" /></div><div className="mt-4 flex items-start justify-between gap-4"><h3 className="text-lg font-medium leading-tight">{offer.name}</h3><span className="shrink-0 text-sm font-semibold">â‚¹{offer.price.toLocaleString('en-IN')}</span></div></Link>)}</div><Link to="/collections" className="mt-10 inline-block border-b border-blue pb-2 text-sm font-semibold text-blue">Explore every series â†—</Link></div></section>
 
-          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5">
-            {offers.map(({ category, offer }, index) => {
-              const visual = categoryVisual(category, 'medium');
-              return (
-                <Reveal key={category.id} delay={Math.min(index * 0.03, 0.2)} className="h-full">
-                  <Link to={`/collections/${category.id}`} className="group flex h-full flex-col">
-                    <div className="relative aspect-[31/40] overflow-hidden rounded-2xl border border-chalk/10 bg-porcelain">
-                      <img
-                        src={visual.src}
-                        alt={visual.alt}
-                        loading="lazy"
-                        className={cn(
-                          'h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]',
-                          visual.role === 'cover' || visual.role === 'lifestyle'
-                            ? 'object-cover'
-                            : 'object-contain p-5',
-                        )}
-                      />
-                    </div>
-                    <div className="mt-3 flex flex-1 flex-col">
-                      <h3 className="font-display text-base leading-tight text-chalk sm:text-lg">{offer.name}</h3>
-                      <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-2 text-[11px]">
-                        <span className="font-semibold tracking-[0.1em] text-chalk/45 uppercase">{category.name}</span>
-                        <span className="font-semibold tabular-nums text-chalk">{formatPrice(offer.price)}</span>
-                      </div>
-                    </div>
-                  </Link>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SELECTED PIECES */}
-      <section className="border-t border-ink/10 bg-porcelain py-16 md:py-24">
-        <div className="wrap">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Eyebrow>Selected pieces</Eyebrow>
-              <h2 className="display mt-4 text-4xl md:text-5xl">From Luxe 304.</h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-ink/60">
-              Three pieces from the nine-piece Chrome series.
-            </p>
-          </Reveal>
-
-          <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((product, index) => (
-              <ProductCard key={product.id} product={product} delay={index * 0.06} />
-            ))}
-          </div>
-
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-ink/10 pt-6 text-[11px] text-ink/60">
-            <span>All prices are MRP in INR.</span>
-            <Link
-              to="/collections"
-              className="inline-flex min-h-11 items-center gap-2 font-semibold tracking-[0.14em] text-ink uppercase underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink"
-            >
-              View all products
-              <IconArrowUpRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+    <section className="border-t border-ink/10 bg-[#e9edef] py-20 md:py-28" aria-labelledby="pieces-heading"><div className="wrap"><div className="flex flex-wrap items-end justify-between gap-5"><div><p className="text-sm font-medium text-blue">From the catalogue</p><h2 id="pieces-heading" className="mt-3 text-4xl font-medium tracking-[-.05em] md:text-6xl">Selected pieces.</h2></div><Link to="/products" className="border-b border-blue pb-2 text-sm font-semibold text-blue">View all {catalog.products.length} products â†—</Link></div><div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-4">{featured.map((product) => <ProductCard key={product.id} product={product} />)}</div></div></section>
+  </>;
 }

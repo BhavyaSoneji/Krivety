@@ -1,87 +1,13 @@
 import { Link } from 'react-router';
-import { CatalogExplorer } from '@/components/catalog/CatalogExplorer';
-import { Reveal } from '@/components/motion/Reveal';
-import { CategoryStack } from '@/components/sections/CategoryStack';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { IconArrowUpRight } from '@/components/ui/Icons';
 import { SeriesCard } from '@/components/ui/SeriesCard';
-import SplitText from '@/components/ui/SplitText';
-import { catalog, childCategories, rootCategories, seriesCategories } from '@/data/catalog';
+import { catalog, categoryHeroVisual, childCategories, productsInBranch, rootCategories } from '@/data/catalog';
 
 export function Collections() {
   const roots = rootCategories();
-  const rangeCount = catalog.categories.filter((category) => category.parent_id).length;
-
-  return (
-    <>
-      <div className="wrap pt-14 pb-10 md:pt-20 md:pb-14">
-        <Eyebrow>The catalogue</Eyebrow>
-        <div className="mt-5 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-          <SplitText
-            text="Three collections, one line."
-            tag="h1"
-            className="display max-w-3xl text-5xl md:text-7xl"
-            splitType="words"
-            textAlign="left"
-          />
-          <div className="lg:pb-1">
-            <p className="max-w-md text-sm leading-relaxed text-ink/65">
-              Bath accessories, bathroom shelves and door hardware.
-            </p>
-            <p className="code mt-3 text-[10px] tracking-[0.16em] text-ink/50 uppercase">
-              {catalog.products.length} products · {rangeCount} series &amp; ranges · {seriesCategories().length} boxed
-              sets
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <CategoryStack />
-
-      <section className="border-t border-ink/10 py-16 md:py-24">
-        <div className="wrap space-y-14 md:space-y-20">
-          {roots.map((category, rootIndex) => (
-            <div key={category.id}>
-              <Reveal className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-4">
-                <div>
-                  <p className="eyebrow-text">
-                    {String(rootIndex + 1).padStart(2, '0')} · Series &amp; ranges
-                  </p>
-                  <h2 className="display mt-2 text-3xl md:text-4xl">{category.name}</h2>
-                </div>
-                <Link
-                  to={`/collections/${category.id}`}
-                  className="inline-flex min-h-11 items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink"
-                >
-                  View collection
-                  <IconArrowUpRight size={14} />
-                </Link>
-              </Reveal>
-
-              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
-                {childCategories(category.id).map((child, index) => (
-                  <SeriesCard key={child.id} category={child} delay={Math.min(index * 0.03, 0.15)} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t border-ink/10 bg-porcelain py-16 md:py-24">
-        <div className="wrap">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Eyebrow>All products</Eyebrow>
-              <h2 className="display mt-4 text-3xl md:text-4xl">The full catalogue.</h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-ink/60">
-              Search by name, code or finish, narrow by collection, and sort by MRP.
-            </p>
-          </Reveal>
-          <CatalogExplorer products={catalog.products} showRangeFilter className="mt-9" />
-        </div>
-      </section>
-    </>
-  );
+  return <>
+    <header className="wrap pt-16 pb-12 md:pt-24 md:pb-16"><p className="text-sm font-medium text-blue">The KRIVETY catalogue</p><div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end"><h1 className="max-w-3xl text-5xl font-medium tracking-[-.055em] md:text-7xl">Explore the range.</h1><p className="max-w-xs text-sm leading-relaxed text-ink/65">Browse by collection, then series, or search all {catalog.products.length} products by name and code.</p></div></header>
+    <nav className="wrap pb-16 md:pb-24" aria-label="Collections"><div className="grid gap-4 md:grid-cols-3">{roots.map((category) => <a key={category.id} href={`#${category.id}`} className="group relative block h-[300px] overflow-hidden rounded-xl bg-ink text-white md:h-[380px]"><img src={categoryHeroVisual(category).src} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]" /><span className="absolute inset-0 bg-gradient-to-t from-ink/85 to-transparent" /><span className="absolute right-6 bottom-6 left-6 flex items-end justify-between gap-4"><span><strong className="block text-2xl font-medium tracking-[-.035em]">{category.name}</strong><small className="mt-1 block text-white/75">{productsInBranch(category.id).length} products</small></span><span aria-hidden="true">↗</span></span></a>)}</div></nav>
+    <div className="bg-porcelain py-16 md:py-24"><div className="wrap space-y-20 md:space-y-28">{roots.map((category) => <section key={category.id} id={category.id} className="scroll-mt-28"><div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-5"><div><p className="text-sm text-blue">{childCategories(category.id).length} series and ranges</p><h2 className="mt-2 text-3xl font-medium tracking-[-.04em] md:text-5xl">{category.name}</h2></div><Link to={`/collections/${category.id}`} className="border-b border-blue pb-2 text-sm font-semibold text-blue">View collection ↗</Link></div><div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 lg:grid-cols-4">{childCategories(category.id).map((child) => <SeriesCard key={child.id} category={child} />)}</div></section>)}</div></div>
+    <section className="wrap flex flex-col gap-5 py-16 md:flex-row md:items-end md:justify-between md:py-24"><div><p className="text-sm text-blue">Looking for a specific piece?</p><h2 className="mt-3 text-3xl font-medium tracking-[-.04em] md:text-5xl">Find it by name or code.</h2></div><Link to="/products" className="w-fit border-b border-blue pb-2 text-sm font-semibold text-blue">Explore all {catalog.products.length} products ↗</Link></section>
+  </>;
 }

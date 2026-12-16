@@ -1,135 +1,17 @@
 import { Link, useSearchParams } from 'react-router';
-import { Reveal } from '@/components/motion/Reveal';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { IconArrowUpRight } from '@/components/ui/Icons';
-import SplitText from '@/components/ui/SplitText';
 import { formatPrice, getCategory, getProductById } from '@/data/catalog';
 
 export function Contact() {
   const [params] = useSearchParams();
-  const productParam = params.get('product');
-  const setParam = params.get('set');
+  const productCode = params.get('product');
+  const setId = params.get('set');
+  const product = productCode ? getProductById(productCode) : undefined;
+  const setCategory = setId ? getCategory(setId) : undefined;
+  const reference = productCode
+    ? { title: product?.name ?? 'Product', code: productCode.toUpperCase(), to: product ? `/products/${product.slug}` : '/collections' }
+    : setCategory?.set_offer
+      ? { title: setCategory.set_offer.name, code: `Set MRP ${formatPrice(setCategory.set_offer.price)}`, to: `/collections/${setCategory.id}` }
+      : null;
 
-  const product = productParam ? getProductById(productParam) : undefined;
-  const setCategory = setParam ? getCategory(setParam) : undefined;
-  const setOffer = setCategory?.set_offer;
-
-  let reference: { label: string; detail: string; href: string } | null = null;
-  if (productParam) {
-    reference = product
-      ? {
-          label: 'Product enquiry',
-          detail: `${product.name} · ${productParam.toUpperCase()}`,
-          href: `/products/${product.slug}`,
-        }
-      : { label: 'Product enquiry', detail: productParam.toUpperCase(), href: '/collections' };
-  } else if (setParam && setCategory && setOffer) {
-    reference = {
-      label: 'Boxed set enquiry',
-      detail: `${setOffer.name} · ${formatPrice(setOffer.price)}`,
-      href: `/collections/${setCategory.id}`,
-    };
-  }
-
-  return (
-    <div className="wrap pt-14 pb-20 md:pt-20 md:pb-28">
-      <div className="grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:gap-16">
-        <div>
-          <Eyebrow>Enquiries</Eyebrow>
-          <SplitText
-            text="Talk to us."
-            tag="h1"
-            className="display mt-5 text-5xl md:text-7xl"
-            splitType="words"
-            textAlign="left"
-          />
-          <p className="mt-6 max-w-lg text-sm leading-relaxed text-ink/65">
-            For stock, finishes, dealer pricing or the full catalogue.
-          </p>
-
-          {reference && (
-            <Reveal className="mt-8">
-              <div className="rounded-3xl border border-blue/20 bg-porcelain p-5 md:p-6">
-                <p className="eyebrow-text text-blue">{reference.label}</p>
-                <p className="mt-2 font-display text-2xl leading-tight md:text-3xl">{reference.detail}</p>
-                <p className="mt-3 text-xs leading-relaxed text-ink/60">
-                  Quote this reference when you call so we can look up the exact code, finish and MRP.
-                </p>
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold tracking-[0.12em] uppercase">
-                  <Link
-                    to={reference.href}
-                    className="inline-flex items-center gap-1.5 text-blue underline decoration-blue/30 underline-offset-4 hover:decoration-blue"
-                  >
-                    Back to the item
-                    <IconArrowUpRight size={13} />
-                  </Link>
-                  <Link
-                    to="/contact"
-                    className="text-ink/50 underline decoration-ink/20 underline-offset-4 hover:text-ink"
-                  >
-                    Clear
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          )}
-
-          <div className="mt-10 border-t border-ink/10 pt-7">
-            <h2 className="eyebrow-text">Helpful when you call</h2>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {['Product code or SKU', 'Required finish or size', 'Quantity needed', 'Your city'].map((item) => (
-                <li
-                  key={item}
-                  className="inline-flex items-center rounded-full border border-ink/12 bg-porcelain px-4 py-2 text-xs text-ink/65"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <Reveal delay={0.08}>
-          <div data-surface="dark" className="rounded-3xl bg-ink p-7 text-chalk md:p-10">
-            <p className="eyebrow-text text-chalk/55">Reach us</p>
-            <a
-              href="tel:+918000145004"
-              className="display mt-5 block text-4xl tabular-nums text-chalk md:text-5xl"
-            >
-              +91 80001 45004
-            </a>
-
-            <div className="mt-8 space-y-6 border-t border-chalk/15 pt-7">
-              <div>
-                <h2 className="eyebrow-text text-chalk/45">Showroom</h2>
-                <address className="mt-2 text-sm leading-relaxed text-chalk/80 not-italic">
-                  Shree Hari Enterprise
-                  <br />
-                  Rajkot 360022
-                  <br />
-                  Gujarat, India
-                </address>
-              </div>
-              <div>
-                <h2 className="eyebrow-text text-chalk/45">Website</h2>
-                <a
-                  href="https://www.krivetyhardware.com"
-                  className="mt-2 inline-block text-sm text-chalk/85 underline decoration-chalk/30 underline-offset-4 transition-colors hover:decoration-chalk"
-                >
-                  krivetyhardware.com
-                </a>
-              </div>
-            </div>
-
-            <a
-              href="tel:+918000145004"
-              className="mt-9 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-chalk px-5 py-3 text-[11px] font-semibold tracking-[0.16em] text-ink uppercase transition-colors hover:bg-sky"
-            >
-              Call KRIVETY
-            </a>
-          </div>
-        </Reveal>
-      </div>
-    </div>
-  );
+  return <div className="wrap pt-16 pb-24 md:pt-24 md:pb-32"><div className="grid gap-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-28"><div><p className="text-sm font-medium text-blue">Contact KRIVETY</p><h1 className="mt-4 max-w-xl text-5xl font-medium tracking-[-.055em] md:text-7xl">Let’s talk about your space.</h1><p className="mt-8 max-w-lg text-base leading-relaxed text-ink/65">Ask about stock, finishes, dealer pricing or the full catalogue. If you came from a product page, keep its code handy when you call.</p>{reference && <div className="mt-12 border-y border-ink/20 py-6"><p className="text-sm text-ink/55">Your enquiry reference</p><h2 className="mt-2 text-2xl font-medium tracking-[-.025em]">{reference.title}</h2><p className="mt-2 font-mono text-sm text-blue">{reference.code}</p><Link to={reference.to} className="mt-5 inline-block border-b border-blue pb-1 text-sm text-blue">Back to the item ↗</Link></div>}<div className="mt-12"><p className="text-sm font-medium">Helpful when you call</p><p className="mt-3 max-w-md text-sm leading-relaxed text-ink/60">Product code, preferred finish or size, quantity and your city.</p></div></div><div className="self-start rounded-xl bg-[#e4e9eb] p-7 md:p-10"><p className="text-sm font-medium text-blue">Call us</p><a href="tel:+918000145004" className="mt-5 block text-2xl font-medium tracking-[-.04em] sm:text-3xl md:text-4xl">+91 80001 45004</a><a href="tel:+918000145004" className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-blue px-6 text-sm font-semibold text-white transition-colors hover:bg-ink">Call KRIVETY</a><div className="mt-10 border-t border-ink/15 pt-7"><h2 className="text-sm font-medium">Shree Hari Enterprise</h2><address className="mt-2 text-sm leading-relaxed text-ink/65 not-italic">Rajkot 360022<br />Gujarat, India</address><a href="https://www.krivetyhardware.com" className="mt-5 inline-block border-b border-ink/40 pb-1 text-sm text-ink/70">krivetyhardware.com</a></div></div></div></div>;
 }

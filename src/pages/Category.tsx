@@ -6,7 +6,6 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { IconArrowUpRight } from '@/components/ui/Icons';
 import { ProductCard } from '@/components/ui/ProductCard';
 import { SeriesCard } from '@/components/ui/SeriesCard';
-import SplitText from '@/components/ui/SplitText';
 import {
   ancestorCategories,
   categoryFinishes,
@@ -87,13 +86,7 @@ export function Category() {
         <div className="mt-6 grid gap-8 pb-12 md:pb-16 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-12">
           <div>
             <Eyebrow>{isRoot ? 'Collection' : category.code_prefix ? `${category.code_prefix} series` : 'Series'}</Eyebrow>
-            <SplitText
-              text={category.name}
-              tag="h1"
-              className="display mt-4 text-5xl md:text-7xl"
-              splitType="words"
-              textAlign="left"
-            />
+            <h1 className="mt-4 text-5xl font-medium tracking-[-.055em] md:text-7xl">{category.name}</h1>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/65">
               {isRoot
@@ -124,7 +117,7 @@ export function Category() {
           <Reveal className={cn(isSeriesCover && 'lg:flex lg:justify-end')}>
             <div
               className={cn(
-                'relative overflow-hidden rounded-3xl border border-ink/10 bg-porcelain',
+                'relative overflow-hidden rounded-xl bg-porcelain',
                 isSeriesCover
                   ? 'mx-auto aspect-[31/40] w-full max-w-[420px] lg:mx-0 lg:max-w-[460px]'
                   : 'aspect-[4/3] md:aspect-[16/11]',

@@ -9,4 +9,4 @@ All components below are free/open-source and installed as source code in this r
 | Scroll text/timelines | GSAP 3.13 + ScrollTrigger + SplitText + `@gsap/react` | dependency |
 | Smooth scroll | Lenis, synced to ScrollTrigger | dependency |
 
-Motion ownership: GSAP for text splitting and scroll timelines, Motion for reveal/interaction, Lenis as the only smooth scroller. Tooltips and blurred card reveals were removed in the redesign; labels are shown directly on the page.
+Motion ownership: GSAP for the scroll-linked collection stack, Motion for carousel and interface transitions, Lenis as the only smooth scroller. The historical SplitText component remains in the repository but is not used by the redesigned pages.

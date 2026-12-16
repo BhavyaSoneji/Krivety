@@ -20,7 +20,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[9px] font-semibold tracking-[0.2em] text-ink/50 uppercase">Site</h3>
+            <h3 className="text-sm font-semibold text-ink">Site</h3>
             <ul className="mt-4 space-y-2 text-sm text-ink/75">
               {companyLinks.map((link) => (
                 <li key={link.label}>
@@ -33,7 +33,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[9px] font-semibold tracking-[0.2em] text-ink/50 uppercase">Collections</h3>
+            <h3 className="text-sm font-semibold text-ink">Collections</h3>
             <ul className="mt-4 space-y-2 text-sm text-ink/75">
               {rootCategories().map((category) => (
                 <li key={category.id}>
@@ -46,7 +46,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-[9px] font-semibold tracking-[0.2em] text-ink/50 uppercase">Contact</h3>
+            <h3 className="text-sm font-semibold text-ink">Contact</h3>
             <address className="mt-4 text-sm leading-relaxed text-ink/65 not-italic">
               Shree Hari Enterprise
               <br />
@@ -69,7 +69,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink/10 py-6 text-[11px] text-ink/55">
           <span>© 2026 Shree Hari Enterprise · Rajkot, Gujarat</span>
-          <span className="font-semibold tracking-[0.22em] text-ink/65 uppercase">For Luxury Home</span>
+          <span className="font-semibold text-ink/65">For Luxury Home</span>
         </div>
       </div>
     </footer>

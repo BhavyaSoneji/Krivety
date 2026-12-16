@@ -9,6 +9,7 @@ import { Home } from '@/pages/Home';
 const Collections = lazy(() => import('@/pages/Collections').then((module) => ({ default: module.Collections })));
 const Category = lazy(() => import('@/pages/Category').then((module) => ({ default: module.Category })));
 const Product = lazy(() => import('@/pages/Product').then((module) => ({ default: module.Product })));
+const Products = lazy(() => import('@/pages/Products').then((module) => ({ default: module.Products })));
 const About = lazy(() => import('@/pages/About').then((module) => ({ default: module.About })));
 const Contact = lazy(() => import('@/pages/Contact').then((module) => ({ default: module.Contact })));
 const NotFound = lazy(() => import('@/pages/NotFound').then((module) => ({ default: module.NotFound })));
@@ -16,6 +17,7 @@ const NotFound = lazy(() => import('@/pages/NotFound').then((module) => ({ defau
 const titles: Record<string, string> = {
   '/': 'KRIVETY — For Luxury Home',
   '/collections': 'Catalogue — KRIVETY',
+  '/products': 'Products — KRIVETY',
   '/about': 'About — KRIVETY',
   '/contact': 'Contact — KRIVETY',
 };
@@ -70,6 +72,7 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="collections" element={<Collections />} />
+          <Route path="products" element={<Products />} />
           <Route path="collections/series/:categoryId" element={<SeriesRedirect />} />
           <Route path="collections/:categoryId" element={<Category />} />
           <Route path="products/:slug" element={<Product />} />

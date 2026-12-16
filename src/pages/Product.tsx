@@ -5,7 +5,6 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { FinishSwatch } from '@/components/ui/FinishSwatch';
 import { IconArrowUpRight } from '@/components/ui/Icons';
 import { ProductCard } from '@/components/ui/ProductCard';
-import SplitText from '@/components/ui/SplitText';
 import {
   catalogImages,
   defaultFinishOption,
@@ -179,10 +178,15 @@ function ProductDetail({ product }: { product: ProductType }) {
       </div>
 
       <div className="wrap pt-8 pb-16 md:pt-10 md:pb-24">
+        <div className="mb-6 lg:hidden">
+          <p className="font-mono text-xs text-ink/55">{enquirySku}</p>
+          <h1 className="mt-2 text-3xl font-medium leading-tight tracking-[-.045em]">{product.name}</h1>
+          <p className="mt-3 text-xl font-semibold">MRP {displayPrice}</p>
+        </div>
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           {/* GALLERY */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="relative aspect-square overflow-hidden rounded-3xl border border-ink/10 bg-porcelain">
+            <div className="relative aspect-square overflow-hidden rounded-xl bg-porcelain">
               <img
                 key={mainSrc}
                 src={mainSrc}
@@ -243,13 +247,7 @@ function ProductDetail({ product }: { product: ProductType }) {
               <span className="code text-[10px] tracking-[0.14em] text-ink/45 uppercase">{product.sku}</span>
             </div>
 
-            <SplitText
-              text={product.name}
-              tag="h1"
-              className="display mt-4 text-5xl md:text-6xl"
-              splitType="words"
-              textAlign="left"
-            />
+            <h1 className="mt-4 hidden text-5xl font-medium tracking-[-.055em] lg:block md:text-6xl">{product.name}</h1>
 
             <p className="mt-4 text-sm text-ink/55">
               {product.product_type}
@@ -266,7 +264,7 @@ function ProductDetail({ product }: { product: ProductType }) {
               )}
             </p>
 
-            <div className="mt-8 border-y border-ink/10 py-5">
+            <div className="mt-8 hidden border-y border-ink/10 py-5 lg:block">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="eyebrow-text">MRP in INR</p>
