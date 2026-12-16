@@ -48,7 +48,7 @@ Prices are shown openly as MRP in INR. The site does not invent prices, specs, c
 | Finishes | 12 |
 | Boxed set offers | 10 |
 
-**Imagery and finishes:** every series card uses real catalogue photography, and product cards and product pages let shoppers preview a finish by swapping in that finish's own product image. Twelve products (`K-1008`, `K-4001`, `K-4005`, `K-5001`–`K-5009`) currently have one shared group photograph across their finishes; the site never invents colour variants, so those swatches use a neutral marker and an explicit “Finish photo unavailable” notice while keeping the shared product image, finish name, MRP and SKU selection intact.
+**Imagery and finishes:** every series card and series hero uses an all-products cover made only from catalogue photography. For the ten bath series with a designated full-page group image in `KRIVETY Catalog..pdf`, that printed image is used directly; shelf, Kia, ECO and door-hardware ranges without one group shot are composed from their own catalogue product photographs. Product cards and product pages let shoppers preview a finish by swapping in that finish's own product image. Twelve products (`K-1008`, `K-4001`, `K-4005`, `K-5001`–`K-5009`) currently have one shared group photograph across their finishes; the site never invents colour variants, so those swatches use a neutral marker and an explicit “Finish photo unavailable” notice while keeping the shared product image, finish name, MRP and SKU selection intact.
 
 **Known data gaps** (awaiting source data): some catalogue products (Urban, Essence, Classic shelves, towerbolts, floor drains, chopping boards) are not yet in the generated JSON.
 

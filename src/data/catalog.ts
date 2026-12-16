@@ -313,7 +313,47 @@ export function defaultFinishOption(product: Product): FinishOption | undefined 
 
 export type CategoryVisual = { src: string; role: string; alt: string };
 
+/**
+ * All-products series cover, taken from the designated catalogue image or
+ * composed from the catalogue's own range photography (see
+ * ecommerce_catalog/scripts/build_series_covers.py).
+ */
+const SERIES_COVER_ALT: Record<string, string> = {
+  'luxe-304-series': 'Luxe 304 Series bath accessories arranged on dark stone',
+  'nova-series': 'Nova Series bath accessories arranged on green',
+  'elite-series': 'Elite Series bath accessories in a dark blue bathroom',
+  'matrix-series': 'Matrix Series bath accessories in a graphite bathroom',
+  'flux-series': 'Flux Series rose-gold bath accessories on dark stone',
+  'imperia-series': 'Imperia Series copper bath accessories on dark stone',
+  'aura-series': 'Aura Series chrome bath accessories on green',
+  'lyra-series': 'Lyra Series chrome bath accessories on olive',
+  'nexo-series': 'Nexo Series chrome bath accessories on charcoal',
+  'vertex-series': 'Vertex Series black bath accessories on a grey wall',
+  'kia-series': 'Kia Series bath accessories shown together',
+  'eco-series': 'ECO Series bath accessories shown together',
+  'shelf-plate-series': 'Shelf Plate Series shelves shown together',
+  'shelf-light-series': 'Shelf Light Series shelves shown together',
+  'shelf-titan-series': 'Shelf Titan Series shelves shown together',
+  'cabinet-handles': 'Cabinet Handles range shown together',
+  'concealed-handles': 'Concealed Handles range shown together',
+  'main-door-handles': 'Main Door Handles range shown together',
+  knobs: 'Knobs range shown together',
+};
+
+export function seriesCover(categoryId: string, rendition: Rendition = 'large'): CategoryVisual | null {
+  const alt = SERIES_COVER_ALT[categoryId];
+  if (!alt) return null;
+  return {
+    src: imageUrl(`images/categories/${categoryId}/cover-01_${rendition}.webp`),
+    role: 'cover',
+    alt,
+  };
+}
+
 export function categoryVisual(category: Category, rendition: Rendition = 'large'): CategoryVisual {
+  const cover = seriesCover(category.id, rendition);
+  if (cover) return cover;
+
   const products = productsInBranch(category.id);
   for (const product of products) {
     const lifestyle = product.images?.find((image) => image.role === 'lifestyle');

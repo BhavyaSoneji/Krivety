@@ -10,9 +10,11 @@ Generated from `Catalog/`, `Krivety handle pics/` and `KRIVETY Catalog..pdf`. Th
 | `products.csv` | Same data flattened to one row per variant, for importers such as Shopify or WooCommerce |
 | `mapping_report.json` | Audit trail: skipped files, duplicates, unpriced images, priced items without images, shared images |
 | `images/<category>/<sku>/<sku>-<variant>-NN_{large,medium,thumb}.webp` | Optimised product images |
-| `images/categories/<category>/banner-01_*.webp` | Category banner(s) |
+| `images/categories/<category>/banner-01_*.webp` | Wide collection banner(s) |
+| `images/categories/<category>/cover-01_{large,medium,thumb}.webp` | All-products series cover used by the catalogue cards and series hero |
 | `scripts/prices.py` | Every transcribed price (PDF + handwritten rate sheets), in one editable place |
 | `scripts/build_catalog.py` | Rebuilds everything: `python3 scripts/build_catalog.py` (`--skip-images` for JSON only) |
+| `scripts/build_series_covers.py` | Rebuilds the 19 all-products series covers from the PDF and catalogue photography |
 
 ## Image renditions
 

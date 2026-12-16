@@ -47,6 +47,7 @@ export function Category() {
   const finishes = categoryFinishes(category.id);
   const sizes = categorySizes(category.id);
   const visual = categoryHeroVisual(category, 'large');
+  const isSeriesCover = visual.role === 'cover';
 
   return (
     <div>
@@ -120,14 +121,23 @@ export function Category() {
             </dl>
           </div>
 
-          <Reveal>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-ink/10 bg-porcelain md:aspect-[16/11]">
+          <Reveal className={cn(isSeriesCover && 'lg:flex lg:justify-end')}>
+            <div
+              className={cn(
+                'relative overflow-hidden rounded-3xl border border-ink/10 bg-porcelain',
+                isSeriesCover
+                  ? 'mx-auto aspect-[31/40] w-full max-w-[420px] lg:mx-0 lg:max-w-[460px]'
+                  : 'aspect-[4/3] md:aspect-[16/11]',
+              )}
+            >
               <img
                 src={visual.src}
                 alt={visual.alt}
                 className={cn(
                   'h-full w-full',
-                  visual.role === 'lifestyle' ? 'object-cover' : 'object-contain p-8 md:p-14',
+                  isSeriesCover || visual.role === 'lifestyle'
+                    ? 'object-cover'
+                    : 'object-contain p-8 md:p-14',
                 )}
               />
             </div>

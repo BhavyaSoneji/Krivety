@@ -190,14 +190,16 @@ export function Home() {
               return (
                 <Reveal key={category.id} delay={Math.min(index * 0.03, 0.2)} className="h-full">
                   <Link to={`/collections/${category.id}`} className="group flex h-full flex-col">
-                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-chalk/10 bg-porcelain">
+                    <div className="relative aspect-[31/40] overflow-hidden rounded-2xl border border-chalk/10 bg-porcelain">
                       <img
                         src={visual.src}
                         alt={visual.alt}
                         loading="lazy"
                         className={cn(
-                          'h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04]',
-                          visual.role === 'lifestyle' ? 'object-cover' : 'object-contain p-5',
+                          'h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]',
+                          visual.role === 'cover' || visual.role === 'lifestyle'
+                            ? 'object-cover'
+                            : 'object-contain p-5',
                         )}
                       />
                     </div>
