@@ -317,6 +317,38 @@ export function defaultFinishOption(product: Product): FinishOption | undefined 
 
 export type CategoryVisual = { src: string; role: string; alt: string };
 
+/** Curated single image used where a category or series needs a catalogue card photo. */
+export const curatedCategoryImages: Record<string, string> = {
+  'eco-series': 'eco-series-editorial.webp',
+  'kia-series': 'kia-series-editorial.webp',
+  'shelf-light-series': 'images/shelf-light-series/slk-007/slk-007-all-05_large.webp',
+  'shelf-plate-series': 'images/shelf-plate-series/spk-003/spk-003-all-02_large.webp',
+  'shelf-titan-series': 'images/shelf-titan-series/stk-017/stk-017-all-03_large.webp',
+  'cabinet-handles': 'images/cabinet-handles/k-1003/k-1003-all-01_large.webp',
+  'concealed-handles': 'images/concealed-handles/k-3002/k-3002-all-01_large.webp',
+  'main-door-handles': 'images/main-door-handles/k-4005/k-4005-all-01_large.webp',
+  knobs: 'images/knobs/k-5002/k-5002-all-01_large.webp',
+};
+
+/** Specific image choices for the homepage, catalogue index and scroll stack. */
+export const collectionPlacementImages = {
+  catalogue: {
+    'bathroom-accessories': 'images/categories/nexo-series/cover-01_large.webp',
+    'bathroom-shelves': 'images/shelf-plate-series/spk-004/spk-004-soap-01_thumb.webp',
+    'door-hardware': 'images/cabinet-handles/k-1007/k-1007-all-01_large.webp',
+  },
+  home: {
+    'bathroom-accessories': 'catalogue-page-2.webp',
+    'bathroom-shelves': 'images/shelf-light-series/slk-008/slk-008-disp-04_large.webp',
+    'door-hardware': 'images/concealed-handles/k-3001/k-3001-all-01_large.webp',
+  },
+  stack: {
+    'bathroom-accessories': 'images/categories/flux-series/cover-01_large.webp',
+    'bathroom-shelves': 'images/shelf-plate-series/spk-001/spk-001-all-05_large.webp',
+    'door-hardware': 'images/knobs/k-5001/k-5001-all-01_large.webp',
+  },
+} as const;
+
 /**
  * All-products series cover, taken from the designated catalogue image or
  * composed from the catalogue's own range photography (see
@@ -388,6 +420,13 @@ export function categoryImage(category: Category, rendition: Rendition = 'large'
 }
 
 export function categoryHeroVisual(category: Category, rendition: Rendition = 'large'): CategoryVisual {
+  if (category.id === 'kia-series' || category.id === 'eco-series') {
+    return {
+      src: imageUrl(curatedCategoryImages[category.id]),
+      role: 'cover',
+      alt: `${category.name} products shown together`,
+    };
+  }
   if (category.id === 'bathroom-accessories') {
     return {
       src: imageUrl(`images/categories/vertex-series/cover-01_${rendition}.webp`),

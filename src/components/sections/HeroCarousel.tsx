@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router';
 import { IconChevronLeft, IconChevronRight } from '@/components/ui/Icons';
@@ -14,16 +14,39 @@ const slides = [
 
 export function HeroCarousel() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const lastSwipeAt = useRef(0);
   const reduceMotion = useReducedMotion();
   const goTo = useCallback((index: number) => setActive((index + slides.length) % slides.length), []);
   const slide = slides[active];
+  useEffect(() => {
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    updateVisibility();
+    document.addEventListener('visibilitychange', updateVisibility);
+    return () => document.removeEventListener('visibilitychange', updateVisibility);
+  }, []);
+  useEffect(() => {
+    if (paused || !pageVisible || reduceMotion) return;
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % slides.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [active, paused, pageVisible, reduceMotion]);
   useEffect(() => {
     const next = new Image();
     next.src = imageUrl(slides[(active + 1) % slides.length].image);
   }, [active]);
 
   return (
-    <section data-surface="dark" className="hero-carousel relative isolate h-[min(900px,100svh)] min-h-[560px] overflow-hidden bg-ink text-white" aria-label="Featured KRIVETY collections" aria-roledescription="carousel" onKeyDown={(event) => {
+    <section data-surface="dark" className="hero-carousel relative isolate h-[min(900px,100svh)] min-h-[560px] overflow-hidden bg-ink text-white" aria-label="Featured KRIVETY collections" aria-roledescription="carousel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={(event) => { if (event.target instanceof HTMLElement && event.target.matches(':focus-visible')) setPaused(true); }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }} onTouchStart={(event) => { touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={(event) => {
+      if (!touchStart.current) return;
+      const dx = event.changedTouches[0].clientX - touchStart.current.x;
+      const dy = event.changedTouches[0].clientY - touchStart.current.y;
+      touchStart.current = null;
+      if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      lastSwipeAt.current = Date.now();
+      goTo(active + (dx < 0 ? 1 : -1));
+    }} onClickCapture={(event) => { if (Date.now() - lastSwipeAt.current < 500) event.preventDefault(); }} onKeyDown={(event) => {
       if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(active - 1); }
       if (event.key === 'ArrowRight') { event.preventDefault(); goTo(active + 1); }
     }}>

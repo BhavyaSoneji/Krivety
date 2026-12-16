@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Link, NavLink, useLocation } from 'react-router';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { Button } from '@/components/ui/Button';
-import { IconClose, IconMenu, IconPhone } from '@/components/ui/Icons';
+import { IconArrowRight, IconClose, IconMenu, IconPhone } from '@/components/ui/Icons';
 import { cn } from '@/lib/cn';
 
 const links = [
@@ -38,6 +38,7 @@ function Brand({ light }: { light?: boolean }) {
 
 export function Header() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const [overHero, setOverHero] = useState(false);
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -80,6 +81,11 @@ export function Header() {
   }, [open]);
 
   const surface = overHero ? 'dark' : undefined;
+  const fallback = pathname.startsWith('/products/') ? '/products' : pathname.startsWith('/collections/') ? '/collections' : '/';
+  const goBack = () => {
+    if (typeof window.history.state?.idx === 'number' && window.history.state.idx > 0) navigate(-1);
+    else navigate(fallback);
+  };
 
   return (
     <>
@@ -149,6 +155,17 @@ export function Header() {
           </div>
         </div>
       </header>
+
+      {pathname !== '/' && !open && (
+        <button
+          type="button"
+          onClick={goBack}
+          aria-label="Go back"
+          className="fixed left-4 top-[calc(var(--head-h)+12px)] z-[60] inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-chalk/95 p-0 text-ink shadow-[0_6px_24px_rgba(15,36,48,.14)] backdrop-blur-md transition-transform active:scale-95 lg:hidden"
+        >
+          <IconArrowRight size={27} strokeWidth={1.8} className="rotate-180" />
+        </button>
+      )}
 
       <AnimatePresence>
         {open && (

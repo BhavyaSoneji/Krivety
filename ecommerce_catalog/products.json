@@ -29,8 +29,8 @@
     "counts": {
       "categories": 22,
       "products": 169,
-      "variants": 606,
-      "images": 618
+      "variants": 611,
+      "images": 623
     }
   },
   "categories": [
@@ -1826,7 +1826,8 @@
           "values": [
             "Black",
             "Gold",
-            "Rose Gold"
+            "Rose Gold",
+            "Chrome"
           ]
         }
       ],
@@ -1935,6 +1936,33 @@
             }
           },
           "source_file": "Catalog/Nova/R.GOLD/SOAP DISH.png"
+        },
+        {
+          "url": "images/nova-series/nov-101/nov-101-chr-01_large.webp",
+          "role": "product",
+          "alt": "Nova Soap Dish - Chrome (generated finish preview)",
+          "renditions": {
+            "large": {
+              "path": "images/nova-series/nov-101/nov-101-chr-01_large.webp",
+              "width": 1254,
+              "height": 1254,
+              "bytes": 27776
+            },
+            "medium": {
+              "path": "images/nova-series/nov-101/nov-101-chr-01_medium.webp",
+              "width": 1000,
+              "height": 1000,
+              "bytes": 19998
+            },
+            "thumb": {
+              "path": "images/nova-series/nov-101/nov-101-chr-01_thumb.webp",
+              "width": 400,
+              "height": 400,
+              "bytes": 5150
+            }
+          },
+          "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+          "generated_preview": true
         }
       ],
       "variants": [
@@ -2104,6 +2132,50 @@
             }
           ],
           "in_stock": true
+        },
+        {
+          "sku": "NOV-101-CHR",
+          "attributes": {
+            "finish": "Chrome"
+          },
+          "price": {
+            "mrp": 415,
+            "currency": "INR"
+          },
+          "images": [
+            {
+              "url": "images/nova-series/nov-101/nov-101-chr-01_large.webp",
+              "role": "product",
+              "alt": "Nova Soap Dish - Chrome (generated finish preview)",
+              "renditions": {
+                "large": {
+                  "path": "images/nova-series/nov-101/nov-101-chr-01_large.webp",
+                  "width": 1254,
+                  "height": 1254,
+                  "bytes": 27776
+                },
+                "medium": {
+                  "path": "images/nova-series/nov-101/nov-101-chr-01_medium.webp",
+                  "width": 1000,
+                  "height": 1000,
+                  "bytes": 19998
+                },
+                "thumb": {
+                  "path": "images/nova-series/nov-101/nov-101-chr-01_thumb.webp",
+                  "width": 400,
+                  "height": 400,
+                  "bytes": 5150
+                }
+              },
+              "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+              "generated_preview": true,
+              "position": 1,
+              "is_primary": true
+            }
+          ],
+          "in_stock": false,
+          "generated_preview": true,
+          "price_unverified": true
         }
       ],
       "status": "active"
@@ -2136,7 +2208,8 @@
           "values": [
             "Black",
             "Gold",
-            "Rose Gold"
+            "Rose Gold",
+            "Chrome"
           ]
         }
       ],
@@ -2219,6 +2292,33 @@
             }
           },
           "source_file": "Catalog/Nova/R.GOLD/TUMBLER HOLDER.jpg"
+        },
+        {
+          "url": "images/nova-series/nov-102/nov-102-chr-01_large.webp",
+          "role": "product",
+          "alt": "Nova Tumbler Holder - Chrome (generated finish preview)",
+          "renditions": {
+            "large": {
+              "path": "images/nova-series/nov-102/nov-102-chr-01_large.webp",
+              "width": 1254,
+              "height": 1254,
+              "bytes": 31786
+            },
+            "medium": {
+              "path": "images/nova-series/nov-102/nov-102-chr-01_medium.webp",
+              "width": 1000,
+              "height": 1000,
+              "bytes": 23286
+            },
+            "thumb": {
+              "path": "images/nova-series/nov-102/nov-102-chr-01_thumb.webp",
+              "width": 400,
+              "height": 400,
+              "bytes": 6266
+            }
+          },
+          "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+          "generated_preview": true
         }
       ],
       "variants": [
@@ -2356,6 +2456,50 @@
             }
           ],
           "in_stock": true
+        },
+        {
+          "sku": "NOV-102-CHR",
+          "attributes": {
+            "finish": "Chrome"
+          },
+          "price": {
+            "mrp": 490,
+            "currency": "INR"
+          },
+          "images": [
+            {
+              "url": "images/nova-series/nov-102/nov-102-chr-01_large.webp",
+              "role": "product",
+              "alt": "Nova Tumbler Holder - Chrome (generated finish preview)",
+              "renditions": {
+                "large": {
+                  "path": "images/nova-series/nov-102/nov-102-chr-01_large.webp",
+                  "width": 1254,
+                  "height": 1254,
+                  "bytes": 31786
+                },
+                "medium": {
+                  "path": "images/nova-series/nov-102/nov-102-chr-01_medium.webp",
+                  "width": 1000,
+                  "height": 1000,
+                  "bytes": 23286
+                },
+                "thumb": {
+                  "path": "images/nova-series/nov-102/nov-102-chr-01_thumb.webp",
+                  "width": 400,
+                  "height": 400,
+                  "bytes": 6266
+                }
+              },
+              "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+              "generated_preview": true,
+              "position": 1,
+              "is_primary": true
+            }
+          ],
+          "in_stock": false,
+          "generated_preview": true,
+          "price_unverified": true
         }
       ],
       "status": "active"
@@ -2388,7 +2532,8 @@
           "values": [
             "Black",
             "Gold",
-            "Rose Gold"
+            "Rose Gold",
+            "Chrome"
           ]
         }
       ],
@@ -2471,6 +2616,33 @@
             }
           },
           "source_file": "Catalog/Nova/R.GOLD/NAPKING RING.png"
+        },
+        {
+          "url": "images/nova-series/nov-103/nov-103-chr-01_large.webp",
+          "role": "product",
+          "alt": "Nova Napkin Ring - Chrome (generated finish preview)",
+          "renditions": {
+            "large": {
+              "path": "images/nova-series/nov-103/nov-103-chr-01_large.webp",
+              "width": 1254,
+              "height": 1254,
+              "bytes": 26188
+            },
+            "medium": {
+              "path": "images/nova-series/nov-103/nov-103-chr-01_medium.webp",
+              "width": 1000,
+              "height": 1000,
+              "bytes": 19232
+            },
+            "thumb": {
+              "path": "images/nova-series/nov-103/nov-103-chr-01_thumb.webp",
+              "width": 400,
+              "height": 400,
+              "bytes": 4738
+            }
+          },
+          "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+          "generated_preview": true
         }
       ],
       "variants": [
@@ -2608,6 +2780,50 @@
             }
           ],
           "in_stock": true
+        },
+        {
+          "sku": "NOV-103-CHR",
+          "attributes": {
+            "finish": "Chrome"
+          },
+          "price": {
+            "mrp": 465,
+            "currency": "INR"
+          },
+          "images": [
+            {
+              "url": "images/nova-series/nov-103/nov-103-chr-01_large.webp",
+              "role": "product",
+              "alt": "Nova Napkin Ring - Chrome (generated finish preview)",
+              "renditions": {
+                "large": {
+                  "path": "images/nova-series/nov-103/nov-103-chr-01_large.webp",
+                  "width": 1254,
+                  "height": 1254,
+                  "bytes": 26188
+                },
+                "medium": {
+                  "path": "images/nova-series/nov-103/nov-103-chr-01_medium.webp",
+                  "width": 1000,
+                  "height": 1000,
+                  "bytes": 19232
+                },
+                "thumb": {
+                  "path": "images/nova-series/nov-103/nov-103-chr-01_thumb.webp",
+                  "width": 400,
+                  "height": 400,
+                  "bytes": 4738
+                }
+              },
+              "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+              "generated_preview": true,
+              "position": 1,
+              "is_primary": true
+            }
+          ],
+          "in_stock": false,
+          "generated_preview": true,
+          "price_unverified": true
         }
       ],
       "status": "active"
@@ -3022,7 +3238,8 @@
           "values": [
             "Chrome",
             "Gold",
-            "Rose Gold"
+            "Rose Gold",
+            "Black"
           ]
         }
       ],
@@ -3131,6 +3348,33 @@
             }
           },
           "source_file": "Catalog/Nova/theme/1F3A0679aa.jpg"
+        },
+        {
+          "url": "images/nova-series/nov-105/nov-105-blk-01_large.webp",
+          "role": "product",
+          "alt": "Nova Soap Dish with Tumbler Holder - Black (generated finish preview)",
+          "renditions": {
+            "large": {
+              "path": "images/nova-series/nov-105/nov-105-blk-01_large.webp",
+              "width": 1254,
+              "height": 1254,
+              "bytes": 19544
+            },
+            "medium": {
+              "path": "images/nova-series/nov-105/nov-105-blk-01_medium.webp",
+              "width": 1000,
+              "height": 1000,
+              "bytes": 13838
+            },
+            "thumb": {
+              "path": "images/nova-series/nov-105/nov-105-blk-01_thumb.webp",
+              "width": 400,
+              "height": 400,
+              "bytes": 3946
+            }
+          },
+          "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+          "generated_preview": true
         }
       ],
       "variants": [
@@ -3300,6 +3544,50 @@
             }
           ],
           "in_stock": true
+        },
+        {
+          "sku": "NOV-105-BLK",
+          "attributes": {
+            "finish": "Black"
+          },
+          "price": {
+            "mrp": 795,
+            "currency": "INR"
+          },
+          "images": [
+            {
+              "url": "images/nova-series/nov-105/nov-105-blk-01_large.webp",
+              "role": "product",
+              "alt": "Nova Soap Dish with Tumbler Holder - Black (generated finish preview)",
+              "renditions": {
+                "large": {
+                  "path": "images/nova-series/nov-105/nov-105-blk-01_large.webp",
+                  "width": 1254,
+                  "height": 1254,
+                  "bytes": 19544
+                },
+                "medium": {
+                  "path": "images/nova-series/nov-105/nov-105-blk-01_medium.webp",
+                  "width": 1000,
+                  "height": 1000,
+                  "bytes": 13838
+                },
+                "thumb": {
+                  "path": "images/nova-series/nov-105/nov-105-blk-01_thumb.webp",
+                  "width": 400,
+                  "height": 400,
+                  "bytes": 3946
+                }
+              },
+              "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+              "generated_preview": true,
+              "position": 1,
+              "is_primary": true
+            }
+          ],
+          "in_stock": false,
+          "generated_preview": true,
+          "price_unverified": true
         }
       ],
       "status": "active"
@@ -8332,7 +8620,8 @@
           "values": [
             "Chrome",
             "Black",
-            "Gold"
+            "Gold",
+            "Rose Gold"
           ]
         }
       ],
@@ -8441,6 +8730,33 @@
             }
           },
           "source_file": "Catalog/Matrix/GOLD/1F3A9511PGG.png"
+        },
+        {
+          "url": "images/matrix-series/mtr-107/mtr-107-rgd-01_large.webp",
+          "role": "product",
+          "alt": "Matrix Liquid Soap Dispenser with Holder - Rose Gold (generated finish preview)",
+          "renditions": {
+            "large": {
+              "path": "images/matrix-series/mtr-107/mtr-107-rgd-01_large.webp",
+              "width": 1254,
+              "height": 1254,
+              "bytes": 33914
+            },
+            "medium": {
+              "path": "images/matrix-series/mtr-107/mtr-107-rgd-01_medium.webp",
+              "width": 1000,
+              "height": 1000,
+              "bytes": 24064
+            },
+            "thumb": {
+              "path": "images/matrix-series/mtr-107/mtr-107-rgd-01_thumb.webp",
+              "width": 400,
+              "height": 400,
+              "bytes": 6220
+            }
+          },
+          "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+          "generated_preview": true
         }
       ],
       "variants": [
@@ -8610,6 +8926,50 @@
             }
           ],
           "in_stock": true
+        },
+        {
+          "sku": "MTR-107-RGD",
+          "attributes": {
+            "finish": "Rose Gold"
+          },
+          "price": {
+            "mrp": 720,
+            "currency": "INR"
+          },
+          "images": [
+            {
+              "url": "images/matrix-series/mtr-107/mtr-107-rgd-01_large.webp",
+              "role": "product",
+              "alt": "Matrix Liquid Soap Dispenser with Holder - Rose Gold (generated finish preview)",
+              "renditions": {
+                "large": {
+                  "path": "images/matrix-series/mtr-107/mtr-107-rgd-01_large.webp",
+                  "width": 1254,
+                  "height": 1254,
+                  "bytes": 33914
+                },
+                "medium": {
+                  "path": "images/matrix-series/mtr-107/mtr-107-rgd-01_medium.webp",
+                  "width": 1000,
+                  "height": 1000,
+                  "bytes": 24064
+                },
+                "thumb": {
+                  "path": "images/matrix-series/mtr-107/mtr-107-rgd-01_thumb.webp",
+                  "width": 400,
+                  "height": 400,
+                  "bytes": 6220
+                }
+              },
+              "source_file": "OpenAI generated from matching KRIVETY product and finish photos",
+              "generated_preview": true,
+              "position": 1,
+              "is_primary": true
+            }
+          ],
+          "in_stock": false,
+          "generated_preview": true,
+          "price_unverified": true
         }
       ],
       "status": "active"

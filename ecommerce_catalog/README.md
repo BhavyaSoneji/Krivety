@@ -11,17 +11,17 @@ Generated from `Catalog/`, `Krivety handle pics/` and `KRIVETY Catalog..pdf`. Th
 | `mapping_report.json` | Audit trail: skipped files, duplicates, unpriced images, priced items without images, shared images |
 | `images/<category>/<sku>/<sku>-<variant>-NN_{large,medium,thumb}.webp` | Optimised product images |
 | `images/categories/<category>/banner-01_*.webp` | Wide collection banner(s) |
-| `images/categories/<category>/cover-01_{large,medium,thumb}.webp` | All-products series cover used by the catalogue cards and series hero |
+| `images/categories/<category>/cover-01_{large,medium,thumb}.webp` | Generated or source category imagery; usage is selected by the site presentation mappings |
 | `scripts/prices.py` | Every transcribed price (PDF + handwritten rate sheets), in one editable place |
 | `scripts/build_catalog.py` | Rebuilds everything: `python3 scripts/build_catalog.py` (`--skip-images` for JSON only) |
-| `scripts/build_series_covers.py` | Rebuilds the 19 all-products series covers from the PDF and catalogue photography |
+| `scripts/build_series_covers.py` | Historical utility for regenerating the series cover assets |
 
 ## Image renditions
 
 | Rendition | Max edge | Format | Use |
 |---|---|---|---|
 | `large` | 2000 px | WebP q90 | product page / zoom |
-| `medium` | 1000 px | WebP q88 | listing grid, cart |
+| `medium` | 1000 px | WebP q88 | listing grid |
 | `thumb` | 400 px | WebP q85 | thumbnails, search |
 
 Resized with Lanczos and never upscaled. Transparent PNG backgrounds keep their transparency (lossless alpha). ICC colour profiles and EXIF orientation are kept.
@@ -56,3 +56,6 @@ Image paths are relative to this folder. Prefix them with your CDN or media base
 * **ECO series**: the `Aura/Silver Rounded` and `Aura/Silver Square` images are the ECO products (EC-01…EC-12, PDF p.20), not Aura.
 * **Shelves**: `Shelfs And Dispenser/*` maps to the Light (SLK), Plate (SPK) and Titan (STK) series. 1201 shelf = STK-013, 1204 shelf = STK-014, diamond corner = STK-016, folding rack = STK-017, folding towel rod = STK-018.
 * **Door hardware**: the handwritten rate sheets use hundred-series codes. Each maps to the thousand-series image: `K-1xx → K-10xx`, `K-3xx → K-30xx`, `K-4xx → K-40xx`, `K-5xx → K-50xx` (e.g. K-101 → K-1001, K-417 → K-4017). `price_list_code` keeps the original code. Files in `Not to be added` are excluded.
+
+
+Editorial card images for ECO and Kia are generated from catalogue product photographs and stored as `images/eco-series-editorial.webp` and `images/kia-series-editorial.webp`. Five generated finish previews are in their corresponding product image folders and are added by `scripts/generated_finishes.py` after the source catalogue is built. Their availability, SKU and finish-specific MRP need confirmation. See the root `ATTRIBUTION.md`.

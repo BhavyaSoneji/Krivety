@@ -4,13 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { IconArrowUpRight } from '@/components/ui/Icons';
-import { childCategories, imageUrl, productsInBranch, rootCategories } from '@/data/catalog';
-
-const stackImages: Record<string, string> = {
-  'bathroom-accessories': 'images/categories/flux-series/cover-01_large.webp',
-  'bathroom-shelves': 'images/shelf-plate-series/spk-001/spk-001-all-05_large.webp',
-  'door-hardware': 'images/knobs/k-5001/k-5001-all-01_large.webp',
-};
+import { childCategories, collectionPlacementImages, imageUrl, productsInBranch, rootCategories } from '@/data/catalog';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -20,7 +14,7 @@ export function CategoryStack() {
   const categories = rootCategories();
 
   useGSAP(() => {
-    if (!section.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 1024) return;
+    if (!section.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     cards.current.forEach((card, index) => {
       gsap.to(card, {
         scale: 1 - (categories.length - index - 1) * .035,
@@ -34,7 +28,7 @@ export function CategoryStack() {
     const count = productsInBranch(category.id).length;
     return <article key={category.id} ref={(node) => { if (node) cards.current[index] = node; }} className="stack-card" style={{ '--i': index, '--z': index + 1 } as CSSProperties}>
       <Link to={`/collections/${category.id}`} className="absolute inset-0 z-10 flex flex-col justify-between focus-visible:outline-offset-[-4px]" aria-label={`Browse ${category.name}, ${count} products`}>
-        <img src={imageUrl(stackImages[category.id])} alt="" className="stack-card__img" loading="lazy" /><span className="stack-card__scrim" aria-hidden="true" />
+        <img src={imageUrl(collectionPlacementImages.stack[category.id as keyof typeof collectionPlacementImages.stack])} alt="" className="stack-card__img" loading="lazy" /><span className="stack-card__scrim" aria-hidden="true" />
         <div className="stack-card__top"><span>{index + 1} / {categories.length}</span><span>{count} products</span></div>
         <div className="stack-card__bottom"><div><h3 className="text-4xl font-medium tracking-[-.05em] md:text-6xl">{category.name}</h3><p className="mt-3 text-sm text-white/75">{childCategories(category.id).length} series and ranges</p></div><span className="stack-card__arrow" aria-hidden="true"><IconArrowUpRight size={20} /></span></div>
       </Link>

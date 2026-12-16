@@ -27,13 +27,14 @@ Product catalogue and company website for KRIVETY, a bath accessories and home h
 ## What the site does
 
 - **Home** — manually controlled five-image hero carousel with side arrows and small slide dots; image-led collection sequence, scroll-linked collection stack, company story, boxed sets and selected pieces.
-- **Catalogue** (`/collections`) — direct collection index, image-led series directory and a searchable, filterable, sortable explorer of the full catalogue, with URL-backed filters and product/SKU suggestions.
+- **Collections** (`/collections`) — direct index of the three collections and their series, with links to each range.
+- **Products** (`/products`) — searchable, filterable and sortable catalogue with URL-backed filters and product/SKU suggestions.
 - **Collection / series pages** (`/collections/:categoryId`) — image-led collection hero; root collections show a series grid, metadata and explorer; leaf series show the boxed-set offer, finishes/sizes, product grid with finish previews and sibling links.
 - **Product pages** (`/products/:slug`) — variant-aware gallery, finish chips with preview images, option buttons, full SKU/options/MRP table, boxed-set strip, related pieces and a SKU-carrying enquiry link.
 - **Contact** (`/contact`) — one enquiry path for every audience, prefilled from `?product=` (base or variant SKU) or `?set=`, with the real contact details only.
 - **About** and a 404 page.
 
-Prices are shown openly as MRP in INR. The site does not invent prices, specs, certifications, SKUs, claims or contact details, and does not use “price on request” for catalogued products.
+Prices are shown openly as MRP in INR. Five generated finish previews use the parent product's uniform MRP and inferred finish SKU; the site labels these previews and asks visitors to confirm availability and MRP. Other catalogue values follow the source data.
 
 ## Catalogue data
 
@@ -44,11 +45,11 @@ Prices are shown openly as MRP in INR. The site does not invent prices, specs, c
 | Root collections | 3 — Bathroom Accessories, Bathroom Shelves, Door Hardware |
 | Series & ranges | 19 |
 | Products | 169 |
-| Variants | 606 |
+| Variants | 611 |
 | Finishes | 12 |
 | Boxed set offers | 10 |
 
-**Imagery and finishes:** every series card and series hero uses an all-products cover made only from catalogue photography. For the ten bath series with a designated full-page group image in `KRIVETY Catalog..pdf`, that printed image is used directly; shelf, Kia, ECO and door-hardware ranges without one group shot are composed from their own catalogue product photographs. Product cards and product pages let shoppers preview a finish by swapping in that finish's own product image. Twelve products (`K-1008`, `K-4001`, `K-4005`, `K-5001`–`K-5009`) currently have one shared group photograph across their finishes; the site never invents colour variants, so those swatches use a neutral marker and an explicit “Finish photo unavailable” notice while keeping the shared product image, finish name, MRP and SKU selection intact.
+**Imagery and finishes:** product images use catalogue photography. Selected series cards use one product image or a generated editorial range image; shared placement choices are defined in `src/data/catalog.ts`. ECO and Kia collection covers are generated editorial images. Five additional finish images are generated previews, stored with their products and visibly labelled in the catalogue. Twelve products (`K-1008`, `K-4001`, `K-4005`, `K-5001`–`K-5009`) currently have one shared group photograph across their finishes; those swatches use a neutral marker and a “Finish photo unavailable” notice.
 
 **Known data gaps** (awaiting source data): some catalogue products (Urban, Essence, Classic shelves, towerbolts, floor drains, chopping boards) are not yet in the generated JSON.
 
@@ -86,7 +87,8 @@ npm run preview    # preview production build
 | Route | Page |
 |---|---|
 | `/` | Home |
-| `/collections` | Catalogue (collections, series directory, full explorer) |
+| `/collections` | Collections and series directory |
+| `/products` | Full searchable product catalogue |
 | `/collections/:categoryId` | Root collection or leaf series |
 | `/collections/series/:categoryId` | Redirect to `/collections/:categoryId` |
 | `/products/:slug` | Product detail |

@@ -15,6 +15,7 @@ from PIL import Image, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import prices as P  # noqa: E402
+from generated_finishes import apply_generated_finishes  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)                      # .../ecommerce_catalog
@@ -535,6 +536,8 @@ def main(skip_images=False):
         if missing:
             report["review_notes"].append(f"{sku}: variants without own images: {missing}")
 
+    generated_finish_count = apply_generated_finishes(out_products)
+
     for cid, cat in CATEGORIES.items():
         cat["product_count"] = sum(1 for p in out_products if p["category_id"] == cid)
         if cat["parent_id"] is None:
@@ -550,7 +553,7 @@ def main(skip_images=False):
                             sources=["KRIVETY Catalog..pdf", "Krivety handle pics/*/WhatsApp Image *.jpeg (rate sheets)"],
                             counts=OrderedDict(categories=len(categories), products=len(out_products),
                                                variants=sum(len(p["variants"]) for p in out_products),
-                                               images=len(rendered))),
+                                               images=len(rendered) + generated_finish_count)),
         categories=categories,
         products=out_products,
     )

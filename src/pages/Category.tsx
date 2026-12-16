@@ -116,7 +116,6 @@ export function Category() {
                 </div>
               )}
             </dl>
-            {!isRoot && finishes.length > 1 && <div className="mt-8"><p className="mb-3 text-sm font-medium text-ink/65">View this series in</p><div className="flex flex-wrap gap-2" role="group" aria-label="Series finish">{finishes.map((finish) => <button key={finish} type="button" onClick={() => setSeriesFinish(finish)} aria-pressed={activeSeriesFinish === finish} className={cn('min-h-11 rounded-full border px-4 text-sm transition-colors', activeSeriesFinish === finish ? 'border-ink bg-ink text-white' : 'border-ink/15 bg-white text-ink hover:border-ink/50')}>{finish}</button>)}</div><p className="mt-3 text-xs text-ink/55">Products without the selected finish show their available metallic finish.</p></div>}
           </div>
 
           <Reveal className={cn(isSeriesCover && 'lg:flex lg:justify-end')}>
@@ -188,6 +187,25 @@ export function Category() {
                 {products.length} {products.length === 1 ? 'product' : 'products'}
               </p>
             </div>
+            {finishes.length > 1 && (
+              <div className="mt-6">
+                <p className="mb-3 text-sm font-medium text-ink/65">View this series in</p>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Series finish">
+                  {finishes.map((finish) => (
+                    <button
+                      key={finish}
+                      type="button"
+                      onClick={() => setSeriesFinish(finish)}
+                      aria-pressed={activeSeriesFinish === finish}
+                      className={cn('min-h-11 rounded-full border px-4 text-sm transition-colors', activeSeriesFinish === finish ? 'border-ink bg-ink text-white' : 'border-ink/15 bg-white text-ink hover:border-ink/50')}
+                    >
+                      {finish}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-ink/55">Products without the selected finish show their available metallic finish.</p>
+              </div>
+            )}
             <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {products.map((product, index) => (
                 <ProductCard key={product.id} product={product} preferredFinish={activeSeriesFinish} delay={(index % 4) * 0.04} />

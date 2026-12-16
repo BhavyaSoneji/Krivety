@@ -204,6 +204,11 @@ function ProductDetail({ product }: { product: ProductType }) {
                   Finish photo unavailable
                 </span>
               )}
+              {selectedVariant?.generated_preview && (
+                <span className="absolute bottom-4 left-4 rounded-full bg-chalk/92 px-3 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-ink/70 uppercase backdrop-blur-sm">
+                  Generated finish preview
+                </span>
+              )}
             </div>
 
             {gallery.length > 1 && (
@@ -317,6 +322,11 @@ function ProductDetail({ product }: { product: ProductType }) {
                           <p className="mt-3 text-xs leading-relaxed text-ink/55">
                             Finish photo unavailable for {activeFinishOption.finish} — showing the product’s
                             shared group photo.
+                          </p>
+                        )}
+                        {selectedVariant?.generated_preview && (
+                          <p className="mt-3 text-xs leading-relaxed text-ink/55">
+                            This finish image is a generated preview. Please confirm availability and MRP with KRIVETY.
                           </p>
                         )}
                       </fieldset>
@@ -464,7 +474,7 @@ function ProductDetail({ product }: { product: ProductType }) {
                               {variant.sku}
                             </button>
                           </td>
-                          <td className="py-3 pr-4 text-ink/65">{variantLabel(variant) || product.product_type}</td>
+                          <td className="py-3 pr-4 text-ink/65">{variantLabel(variant) || product.product_type}{variant.generated_preview ? ' · Generated preview' : ''}</td>
                           <td className="py-3 pr-4 text-right font-medium tabular-nums">
                             {formatPrice(variant.price?.mrp ?? null)}
                           </td>

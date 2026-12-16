@@ -170,6 +170,21 @@
     margin-top: calc(-1 * var(--head-h));
   }
 
+  .featured-rail__track {
+    animation: featured-drift 48s linear infinite;
+  }
+
+  .featured-rail:hover .featured-rail__track,
+  .featured-rail:focus-within .featured-rail__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes featured-drift {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   .hero-scrim-top {
     background: linear-gradient(
       to bottom,
@@ -207,22 +222,29 @@
     }
   }
 
-  /* Sticky category stack — desktop only */
+  /* Sticky category stack */
   .stack-section {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding-block: 0 clamp(40px, 8vw, 100px);
+    display: block;
+    padding-block: 12px clamp(64px, 15svh, 140px);
   }
 
   .stack-card {
-    position: relative;
+    position: sticky;
+    top: calc(var(--head-h) + 12px + var(--i) * 6px);
+    z-index: var(--z);
     display: block;
     overflow: hidden;
     border-radius: 1.75rem;
     background: var(--color-ink);
     color: var(--color-chalk);
-    height: clamp(420px, 62vh, 600px);
+    height: clamp(340px, 62svh, 560px);
+    margin-bottom: clamp(24px, 8svh, 56px);
+    transform-origin: 50% 0;
+    box-shadow: 0 30px 70px -45px rgba(11, 26, 38, 0.7);
+  }
+
+  .stack-card:last-of-type {
+    margin-bottom: 0;
   }
 
   .stack-card__img {
@@ -299,14 +321,10 @@
     }
 
     .stack-card {
-      position: sticky;
       top: calc(var(--head-h) + 12px + var(--i) * 8px);
-      z-index: var(--z);
       width: min(100%, 1240px);
       height: min(74vh, 700px);
       margin: 0 auto clamp(28px, 5vh, 70px);
-      transform-origin: 50% 0;
-      box-shadow: 0 30px 70px -45px rgba(11, 26, 38, 0.7);
     }
 
     .stack-card:last-of-type {
@@ -316,6 +334,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .featured-rail {
+    overflow-x: auto;
+  }
+
+  .featured-rail__track {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {

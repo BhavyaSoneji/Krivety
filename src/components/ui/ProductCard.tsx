@@ -53,16 +53,21 @@ export function ProductCard({
               loading="lazy"
               className={cn(
                 'media-fade h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.04]',
-                isLifestyle ? 'object-cover' : 'object-contain p-6 md:p-8',
+                isLifestyle ? 'object-cover' : 'object-contain p-3 sm:p-6 md:p-8',
               )}
             />
           </Link>
-          <span className="code pointer-events-none absolute top-3 left-3 rounded-full bg-chalk/92 px-2.5 py-1 text-[9px] tracking-[0.12em] text-ink/70 uppercase backdrop-blur-sm">
+          <span className="code pointer-events-none absolute top-2 left-2 rounded-full bg-chalk/92 px-2 py-1 text-[8px] tracking-[0.08em] text-ink/70 uppercase backdrop-blur-sm sm:top-3 sm:left-3 sm:px-2.5 sm:text-[9px] sm:tracking-[0.12em]">
             {product.sku}
           </span>
           {missingFinishImage && (
-            <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-chalk/92 px-2.5 py-1 text-[9px] font-semibold tracking-[0.1em] text-ink/65 uppercase backdrop-blur-sm">
+            <span className="pointer-events-none absolute right-2 bottom-2 left-2 rounded-full bg-chalk/92 px-2 py-1 text-center text-[8px] font-semibold leading-tight tracking-[0.06em] text-ink/65 uppercase backdrop-blur-sm sm:top-3 sm:right-3 sm:bottom-auto sm:left-auto sm:px-2.5 sm:text-[9px] sm:tracking-[0.1em]">
               Finish photo unavailable
+            </span>
+          )}
+          {selected?.variant?.generated_preview && (
+            <span className="pointer-events-none absolute right-2 bottom-2 left-2 rounded-full bg-chalk/92 px-2 py-1 text-center text-[8px] font-semibold leading-tight tracking-[0.06em] text-ink/65 uppercase backdrop-blur-sm sm:top-3 sm:right-3 sm:bottom-auto sm:left-auto sm:px-2.5 sm:text-[9px] sm:tracking-[0.1em]">
+              Generated finish preview
             </span>
           )}
           <span
@@ -119,10 +124,10 @@ export function ProductCard({
             {product.product_type}
             {selected && finishOptions.length > 1 ? ` · ${selected.finish}` : ''}
           </p>
-          <h3 className="mt-1.5 text-[1.1rem] font-medium leading-tight tracking-[-.025em] md:text-xl">{product.name}</h3>
+          <h3 className="mt-1.5 text-sm font-medium leading-tight tracking-[-.025em] sm:text-[1.1rem] md:text-xl">{product.name}</h3>
           <div className="mt-auto flex items-baseline justify-between gap-3 pt-3">
             <span className="eyebrow-text text-[9px]">MRP</span>
-            <span className="text-[13px] font-semibold tabular-nums">{price}</span>
+            <span className="text-xs font-semibold tabular-nums sm:text-[13px]">{price}</span>
           </div>
         </Link>
       </article>

@@ -48,6 +48,8 @@ const variantSchema = z
     price: priceSchema,
     images: z.array(imageSchema),
     in_stock: z.boolean().optional(),
+    generated_preview: z.boolean().optional(),
+    price_unverified: z.boolean().optional(),
   })
   .passthrough();
 

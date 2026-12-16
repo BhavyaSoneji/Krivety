@@ -25,10 +25,12 @@ const PAGE_SIZE = 24;
 export function CatalogExplorer({
   products,
   showRangeFilter = false,
+  twoColumnsOnMobile = false,
   className,
 }: {
   products: Product[];
   showRangeFilter?: boolean;
+  twoColumnsOnMobile?: boolean;
   className?: string;
 }) {
   const [params, setParams] = useSearchParams();
@@ -273,7 +275,7 @@ export function CatalogExplorer({
 
       {filtered.length > 0 ? (
         <>
-          <div className="mt-9 grid gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className={`mt-9 grid gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ${twoColumnsOnMobile ? 'grid-cols-2 gap-x-3 sm:gap-x-6' : 'gap-x-6'}`}>
             {shown.map((product, index) => (
               <ProductCard key={product.id} product={product} delay={(index % 4) * 0.04} />
             ))}
