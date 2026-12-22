@@ -1,6 +1,6 @@
 const developers = [
-  { name: 'Bhavya Soneji', image: '/developers/bhavya-soneji.webp', github: 'https://github.com/BhavyaSoneji', email: 'bhavyasoneji1@gmail.com' },
-  { name: 'Jammy Bera', image: '/developers/jammy-bera.webp', github: 'https://github.com/JammyBera', email: 'jammypatel777@gmail.com' },
+  { name: 'Bhavya Soneji', image: 'https://github.com/BhavyaSoneji.png?size=160', github: 'https://github.com/BhavyaSoneji', email: 'bhavyasoneji1@gmail.com' },
+  { name: 'Jammy Bera', image: 'https://github.com/JammyBera.png?size=160', github: 'https://github.com/JammyBera', email: 'jammypatel777@gmail.com' },
 ];
 
 export function DeveloperCredits() {
