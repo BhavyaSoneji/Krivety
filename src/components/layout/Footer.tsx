@@ -69,7 +69,8 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink/10 py-6 text-[11px] text-ink/55">
           <span>© 2026 Shree Hari Enterprise · Rajkot, Gujarat</span>
-          <span className="font-semibold text-ink/65">For Luxury Home</span>
+          <Link to="/about#website-credits" className="inline-flex min-h-11 items-center border-b border-ink/30 text-ink/70 transition-colors hover:border-blue hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue">Website credits ↗</Link>
+          <span className="hidden font-semibold text-ink/65 md:inline">For Luxury Home</span>
         </div>
       </div>
     </footer>

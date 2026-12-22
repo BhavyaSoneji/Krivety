@@ -1,16 +1,14 @@
 import { Link } from 'react-router';
-import { Eyebrow } from '@/components/ui/Eyebrow';
 import { IconArrowRight, IconPhone } from '@/components/ui/Icons';
 import { cn } from '@/lib/cn';
 
 export function EnquiryBand({ className }: { className?: string }) {
   return (
-    <section data-surface="blue" className={cn('bg-blue py-14 text-chalk md:py-20', className)} id="contact-band">
-      <div className="wrap flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-16">
+    <section data-surface="blue" className={cn('bg-blue py-10 text-chalk md:py-12', className)} id="contact-band">
+      <div className="wrap flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
         <div>
-          <Eyebrow className="text-chalk/70">Enquiries</Eyebrow>
-          <h2 className="mt-4 text-5xl font-medium tracking-[-.05em] text-chalk md:text-7xl">Talk to us.</h2>
-          <p className="mt-5 max-w-md text-sm leading-relaxed text-chalk/80">
+          <h2 className="text-5xl font-medium tracking-[-.05em] text-chalk md:text-7xl">Talk to us.</h2>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-chalk/80">
             For stock, finishes, dealer pricing or the full catalogue.
           </p>
         </div>

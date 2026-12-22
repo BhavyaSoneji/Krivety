@@ -14,6 +14,17 @@ export function scrollToTop(immediate = true) {
   window.scrollTo({ top: 0, left: 0, behavior: immediate ? 'auto' : 'smooth' });
 }
 
+export function scrollToSection(id: string) {
+  const section = document.getElementById(id);
+  if (!section) return;
+
+  if (lenisInstance) {
+    lenisInstance.scrollTo(section, { immediate: true, offset: -96 });
+  } else {
+    section.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+}
+
 export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

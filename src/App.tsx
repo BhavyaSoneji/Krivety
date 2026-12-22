@@ -23,12 +23,12 @@ const titles: Record<string, string> = {
 };
 
 function RouteEffects() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    scrollToTop(true);
+    if (!hash) scrollToTop(true);
     document.title = titles[pathname] ?? 'KRIVETY — For Luxury Home';
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
